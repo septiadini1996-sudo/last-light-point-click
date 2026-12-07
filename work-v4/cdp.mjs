@@ -156,7 +156,7 @@ async function playGoodRun(choiceIdx) {
 }
 
 async function capture() {
-  const shots = [['cover', '1-cover.jpg'], ['storm', '2-storm.jpg'], ['logbook', '3-logbook.jpg'], ['endings', '4-endings.jpg']];
+  const shots = [['cover', '1-cover.jpg'], ['storm', '2-storm.jpg'], ['logbook', '3-logbook.jpg'], ['tam', '4-tam.jpg']];
   for (const [name, file] of shots) {
     await navigate(`${BASE}/?shot=${name}&seed=1`);
     for (let i = 0; i < 60; i++) {

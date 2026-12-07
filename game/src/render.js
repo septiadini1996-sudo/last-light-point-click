@@ -330,32 +330,141 @@ function drawTravelBar(ctx, world) {
 }
 
 // Pip's trust, top right: a small heart, a brass bar, and the number.
-function drawTrust(ctx, world) {
-  const x = VIEW_WIDTH - 264;
-  const y = 18;
-  drawPanel(ctx, x, y, 240, 46, 9);
+// v4.6.1: the status row — three cards of one family, on the owner's
+// word: PIP'S TRUST (the heart), PIP'S MEMORY (the feather) and THE
+// LIGHT (the lantern), side by side at the top right. Every number and
+// state on them is the game's own, read at the moment of the paint:
+// trust is world.trust; the memory count is world.pipMemory against the
+// four memories story.js can ever grant (the brass key trade, a fish in
+// the storm, the red flare, the last night); the light is world.lit,
+// DIMMED on the filmed lens of Night 2, whose glow paint.js draws wide
+// and weak at 0.32 strength until the glass is cleaned.
+const CHIP_W = 200;
+const CHIP_H = 46;
+const CHIP_GAP = 10;
+const CHIP_Y = 18;
+const PIP_MEMORY_TOTAL = 4;
+
+function lightState(world) {
+  if (!world.lit) return 'DARK';
+  if (world.night === 2 && !world.lensCleaned) return 'DIMMED';
+  return 'LIT';
+}
+
+function drawTrust(ctx, world, x) {
+  const y = CHIP_Y;
+  drawPanel(ctx, x, y, CHIP_W, CHIP_H, 9);
   // The heart.
   ctx.fillStyle = '#c94f43';
   ctx.beginPath();
-  ctx.moveTo(x + 22, y + 32);
-  ctx.bezierCurveTo(x + 4, y + 16, x + 10, y + 6, x + 22, y + 14);
-  ctx.bezierCurveTo(x + 34, y + 6, x + 40, y + 16, x + 22, y + 32);
+  ctx.moveTo(x + 21, y + 33);
+  ctx.bezierCurveTo(x + 4, y + 17, x + 10, y + 6, x + 21, y + 14);
+  ctx.bezierCurveTo(x + 32, y + 6, x + 38, y + 17, x + 21, y + 33);
   ctx.fill();
   ctx.fillStyle = PALETTE.ink;
   ctx.font = 'bold 12px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText("PIP'S TRUST", x + 46, y + 20);
+  ctx.fillText("PIP'S TRUST", x + 38, y + 20);
   ctx.fillStyle = 'rgba(49,117,101,0.18)';
-  roundRect(ctx, x + 46, y + 26, 130, 10, 5);
+  roundRect(ctx, x + 38, y + 27, 88, 9, 4.5);
   ctx.fill();
   ctx.fillStyle = PALETTE.teal;
   if (world.trust > 0) {
-    roundRect(ctx, x + 46, y + 26, Math.max(10, (130 * world.trust) / 100), 10, 5);
+    roundRect(ctx, x + 38, y + 27, Math.max(9, (88 * world.trust) / 100), 9, 4.5);
     ctx.fill();
   }
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = '13px Georgia, serif';
-  ctx.fillText(`${world.trust} / 100`, x + 184, y + 36);
+  ctx.font = '12px Georgia, serif';
+  ctx.fillText(`${world.trust} / 100`, x + 134, y + 36);
+}
+
+function drawMemory(ctx, world, x) {
+  const y = CHIP_Y;
+  drawPanel(ctx, x, y, CHIP_W, CHIP_H, 9);
+  // The feather.
+  const cx = x + 21;
+  ctx.fillStyle = PALETTE.teal;
+  ctx.beginPath();
+  ctx.moveTo(cx, y + 7);
+  ctx.bezierCurveTo(cx + 9, y + 12, cx + 8, y + 25, cx, y + 33);
+  ctx.bezierCurveTo(cx - 8, y + 25, cx - 9, y + 12, cx, y + 7);
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, y + 10);
+  ctx.lineTo(cx, y + 38);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.ink;
+  ctx.font = 'bold 12px Georgia, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText("PIP'S MEMORY", x + 38, y + 20);
+  // One dot per memory the game can hold; filled as Pip gathers them.
+  const n = world.pipMemory.length;
+  for (let i = 0; i < PIP_MEMORY_TOTAL; i++) {
+    ctx.fillStyle = i < n ? PALETTE.teal : 'rgba(49,117,101,0.18)';
+    ctx.beginPath();
+    ctx.arc(x + 43 + i * 16, y + 31, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = PALETTE.ink;
+  ctx.font = '12px Georgia, serif';
+  ctx.fillText(`${n} / ${PIP_MEMORY_TOTAL}`, x + 134, y + 36);
+}
+
+function drawLight(ctx, world, x) {
+  const y = CHIP_Y;
+  drawPanel(ctx, x, y, CHIP_W, CHIP_H, 9);
+  const state = lightState(world);
+  // The lantern: steel cap and base, and glass that holds the light's
+  // own state — burning, filmed, or out.
+  const cx = x + 21;
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(cx, y + 8, 3, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.steel;
+  ctx.fillRect(cx - 7, y + 11, 14, 3);
+  ctx.fillRect(cx - 7, y + 29, 14, 3);
+  ctx.save();
+  if (state === 'LIT') {
+    ctx.shadowColor = 'rgba(232,179,75,0.9)';
+    ctx.shadowBlur = 9;
+    ctx.fillStyle = '#e8b34b';
+  } else if (state === 'DIMMED') {
+    ctx.fillStyle = 'rgba(232,179,75,0.40)';
+  } else {
+    ctx.fillStyle = 'rgba(67,51,26,0.30)';
+  }
+  roundRect(ctx, cx - 8, y + 15, 16, 13, 3);
+  ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = PALETTE.steel;
+  ctx.lineWidth = 1.2;
+  roundRect(ctx, cx - 8, y + 15, 16, 13, 3);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.ink;
+  ctx.font = 'bold 12px Georgia, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('THE LIGHT', x + 38, y + 20);
+  // The state, in the light's own colour.
+  ctx.fillStyle = state === 'LIT' ? '#d9a441' : state === 'DIMMED' ? 'rgba(217,164,65,0.45)' : 'rgba(67,51,26,0.35)';
+  ctx.beginPath();
+  ctx.arc(x + 42, y + 32, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = state === 'DARK' ? 'rgba(67,51,26,0.55)' : PALETTE.brassDark;
+  ctx.font = 'bold 12px Georgia, serif';
+  ctx.fillText(state, x + 52, y + 36);
+}
+
+// The row, left to right in the owner's order: TRUST · MEMORY · LIGHT.
+function drawStatusChips(ctx, world) {
+  const rowW = CHIP_W * 3 + CHIP_GAP * 2;
+  const x0 = VIEW_WIDTH - 24 - rowW;
+  drawTrust(ctx, world, x0);
+  drawMemory(ctx, world, x0 + CHIP_W + CHIP_GAP);
+  drawLight(ctx, world, x0 + (CHIP_W + CHIP_GAP) * 2);
 }
 
 function drawHud(ctx, world) {
@@ -367,7 +476,7 @@ function drawHud(ctx, world) {
   ctx.font = '12px Georgia, serif';
   const night = NIGHTS[world.night - 1];
   ctx.fillText(`GREY GULL LIGHTHOUSE · NIGHT ${night.n} OF 4 · ${LOCATIONS[world.location].label}`, 24, 58);
-  drawTrust(ctx, world);
+  drawStatusChips(ctx, world);
   // The objective line floats at the bottom right on the scene itself
   // (v4.5: the strip it used to ride on is gone) — cream words on a
   // soft neutral shadow.

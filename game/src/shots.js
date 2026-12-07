@@ -1,7 +1,7 @@
 // LAST LIGHT — the screenshot stagings. Each shot plays the real rules
 // forward from a fresh world, exactly as a player would, and never pastes
-// a picture: the cover, the storm night, the grown logbook and the endings
-// gallery are all reached by clicking through the four nights. After two
+// a picture: the cover, the storm night, the grown logbook and the meeting
+// with Tam are all reached by clicking through the four nights. After two
 // paints the shot is ready.
 
 import { LOCATIONS, SHOT_ENDING_SECONDS } from './config.js';
@@ -96,6 +96,22 @@ function stageLogbook(world) {
   playClick(world, 'logbook', null, true); // the letter — the book stays open
 }
 
+function stageTam(world) {
+  // Night 3 on the shore: the wreck found, the brandy fetched, and Tam —
+  // the game's second soul — warmed and speaking his own name, with Wren
+  // standing over him and the Night 3 banner still up. The owner asked for
+  // the meeting itself as a dossier frame: an NPC who is not the gull.
+  world.screen = 'play';
+  playNight1(world);
+  playNight2(world);
+  travel(world, 'shore');
+  playClick(world, 'wreck', null); // the survivor, found
+  travel(world, 'cottage');
+  playClick(world, 'cupboard', null); // the brandy flask
+  travel(world, 'shore');
+  playClick(world, 'tam', 'flask'); // Tam, warmed — and talking
+}
+
 function stageEndings(world) {
   // One ending honestly earned — THE LIGHT ENDURES — and the gallery
   // showing it found, the other two still kept by the light.
@@ -121,6 +137,7 @@ export function stageShot(world, name, seed) {
   if (name === 'cover') stageCover(world);
   else if (name === 'storm') stageStorm(world);
   else if (name === 'logbook') stageLogbook(world);
+  else if (name === 'tam') stageTam(world);
   else if (name === 'endings') stageEndings(world);
   else stageCover(world);
 }
