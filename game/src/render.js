@@ -770,15 +770,19 @@ function drawTitle(ctx, world) {
   ctx.font = 'bold 58px Georgia, serif';
   ctx.fillText('THE LAST LIGHTKEEPER', VIEW_WIDTH / 2, 168);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'italic 21px Georgia, serif';
-  ctx.fillText('A lighthouse. A seagull. Four nights to keep the light alive.', VIEW_WIDTH / 2, 206);
+  ctx.font = '21px Georgia, serif';
+  // v4.6.2: the owner's sharpened stake line (the kiencx method) — one
+  // sentence that names the cost of failure and the gull who judges the
+  // run, set as two subtitle lines under the unchanged title.
+  ctx.fillText('FOUR NIGHTS TO KEEP THE LIGHT ALIVE —', VIEW_WIDTH / 2, 202);
+  ctx.fillText('EVERY SHIP AT SEA IS COMING HOME BY IT, AND THE GULL REMEMBERS EVERY CHOICE YOU MAKE.', VIEW_WIDTH / 2, 229);
   ctx.shadowBlur = 5;
   ctx.fillStyle = 'rgba(246,240,226,0.92)';
   ctx.font = 'bold 17px Georgia, serif';
-  ctx.fillText('POINT & CLICK ADVENTURE · 4 NIGHTS · 4 LOCATIONS · 3 ENDINGS', VIEW_WIDTH / 2, 244);
+  ctx.fillText('POINT & CLICK ADVENTURE · 4 NIGHTS · 4 LOCATIONS · 3 ENDINGS', VIEW_WIDTH / 2, 259);
   ctx.font = '15px Georgia, serif';
   ctx.fillStyle = 'rgba(246,240,226,0.72)';
-  ctx.fillText('Seagull memory · Trust · A logbook that grows · ~30–45 min', VIEW_WIDTH / 2, 270);
+  ctx.fillText('Seagull memory · Trust · A logbook that grows · ~30–45 min', VIEW_WIDTH / 2, 283);
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
