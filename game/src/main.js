@@ -8,6 +8,7 @@ import { VIEW_WIDTH, VIEW_HEIGHT, LOCATIONS, WALK_SPEED_PX_PER_SEC, ENDING_RESTA
 import { freshWorld, selectedItem, activeHotspots } from './world.js';
 import { LINES, say, useHotspot, chooseEnding } from './story.js';
 import { renderFrame } from './render.js';
+import { preloadAssets } from './assets.js';
 import { attachInput } from './input.js';
 import { playSound } from './audio.js';
 import { stageShot } from './shots.js';
@@ -190,14 +191,18 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-// Shots stage the scene through the real rules, then flag readiness.
-const params = new URLSearchParams(location.search);
-const shotName = params.get('shot');
-if (shotName) {
-  stageShot(world, shotName, params.get('seed') || '1');
-  renderFrame(ctx, world, 0);
-  renderFrame(ctx, world, 16);
-  window.__shotReady = true;
-} else {
-  requestAnimationFrame(loop);
-}
+// The paintings load first: no frame is drawn until the whole world
+// has arrived, so a shot can never catch a half-painted room.
+preloadAssets().then(() => {
+  // Shots stage the scene through the real rules, then flag readiness.
+  const params = new URLSearchParams(location.search);
+  const shotName = params.get('shot');
+  if (shotName) {
+    stageShot(world, shotName, params.get('seed') || '1');
+    renderFrame(ctx, world, 0);
+    renderFrame(ctx, world, 16);
+    window.__shotReady = true;
+  } else {
+    requestAnimationFrame(loop);
+  }
+});

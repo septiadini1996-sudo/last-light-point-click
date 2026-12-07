@@ -44,7 +44,7 @@ export const NIGHTS = [
 // The four locations Wren can walk between, and where she arrives in each.
 export const LOCATIONS = {
   lamp: { id: 'lamp', label: 'LAMP ROOM', enterX: 260 },
-  gallery: { id: 'gallery', label: 'OUTER GALLERY', enterX: 620 },
+  gallery: { id: 'gallery', label: 'OUTER GALLERY', enterX: 590 },
   cottage: { id: 'cottage', label: "KEEPER'S COTTAGE", enterX: 300 },
   shore: { id: 'shore', label: 'THE SHORE', enterX: 240 },
 };
@@ -57,7 +57,7 @@ export const LOCATION_ORDER = ['lamp', 'gallery', 'cottage', 'shore'];
 export const HOTSPOTS = {
   lens: {
     id: 'lens', loc: 'lamp', label: 'THE LENS',
-    x: 888, y: 330, radius: 132, standX: 760,
+    x: 888, y: 330, radius: 132, standX: 830,
     verb: 'Use the lens', verbWithFlint: 'Strike the flint',
   },
   logbook: {
@@ -67,7 +67,7 @@ export const HOTSPOTS = {
   },
   pip: {
     id: 'pip', loc: 'lamp', label: 'PIP',
-    x: 1088, y: 468, radius: 74, standX: 960,
+    x: 1150, y: 490, radius: 84, standX: 830,
     verb: 'Talk to Pip', verbWithKey: 'Give the brass key',
   },
   flarebox: {
@@ -77,7 +77,7 @@ export const HOTSPOTS = {
   },
   rail: {
     id: 'rail', loc: 'gallery', label: 'THE RAIL',
-    x: 620, y: 470, radius: 110, standX: 620,
+    x: 620, y: 470, radius: 110, standX: 590,
     verb: 'Look out to sea',
   },
   stormglass: {
@@ -108,7 +108,7 @@ export const HOTSPOTS = {
 };
 
 // Pip's Night 2 perch: the gallery rail, out of the storm's worst teeth.
-export const PIP_GALLERY = { x: 330, y: 446, standX: 440 };
+export const PIP_GALLERY = { x: 330, y: 446, standX: 470 };
 
 // The three endings, exactly as the cover promises them. `needs` is checked
 // by the story when the choice is offered on Night 4.
