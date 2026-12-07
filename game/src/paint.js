@@ -127,8 +127,8 @@ function drawCleanSheen(ctx, world) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const sheen = ctx.createRadialGradient(x - 30, y - 40, 8, x, y, 190);
-  sheen.addColorStop(0, 'rgba(205,240,234,0.28)');
-  sheen.addColorStop(1, 'rgba(205,240,234,0)');
+  sheen.addColorStop(0, 'rgba(238,240,226,0.28)');
+  sheen.addColorStop(1, 'rgba(238,240,226,0)');
   ctx.fillStyle = sheen;
   ctx.beginPath();
   ctx.arc(x, y, 190, 0, Math.PI * 2);
@@ -160,7 +160,7 @@ function drawRain(ctx, world, timeMs) {
   const storm = world.night === 2 && world.screen === 'play';
   if (!world.rainOn && !storm) return;
   ctx.save();
-  ctx.strokeStyle = 'rgba(198,233,226,0.15)';
+  ctx.strokeStyle = 'rgba(230,238,232,0.15)';
   ctx.lineWidth = 1.3;
   ctx.beginPath();
   for (const p of RAIN) {
@@ -171,7 +171,7 @@ function drawRain(ctx, world, timeMs) {
   }
   ctx.stroke();
   const mist = ctx.createLinearGradient(0, 0, 0, VIEW_HEIGHT);
-  mist.addColorStop(0, 'rgba(130,185,176,0.05)');
+  mist.addColorStop(0, 'rgba(140,170,158,0.05)');
   mist.addColorStop(1, 'rgba(130,185,176,0)');
   ctx.fillStyle = mist;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
@@ -191,8 +191,8 @@ function drawGrade(ctx) {
     ctx.fillRect(p.x * VIEW_WIDTH, p.y * VIEW_HEIGHT, 1.6, 1.6);
   }
   const vig = ctx.createRadialGradient(640, 390, 470, 640, 390, 920);
-  vig.addColorStop(0, 'rgba(3,13,12,0)');
-  vig.addColorStop(1, 'rgba(3,13,12,0.4)');
+  vig.addColorStop(0, 'rgba(8,22,19,0)');
+  vig.addColorStop(1, 'rgba(8,22,19,0.4)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 }

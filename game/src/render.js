@@ -30,16 +30,16 @@ function roundRect(ctx, x, y, w, h, r) {
 // the painted night.
 function drawPanel(ctx, x, y, w, h, r) {
   const g = ctx.createLinearGradient(0, y, 0, y + h);
-  g.addColorStop(0, 'rgba(248,239,219,0.97)');
-  g.addColorStop(0.5, 'rgba(243,233,207,0.97)');
-  g.addColorStop(1, 'rgba(236,220,186,0.97)');
+  g.addColorStop(0, 'rgba(246,240,226,0.97)');
+  g.addColorStop(0.5, 'rgba(237,231,216,0.97)');
+  g.addColorStop(1, 'rgba(226,218,196,0.97)');
   ctx.fillStyle = g;
   ctx.strokeStyle = PALETTE.teal;
   ctx.lineWidth = 2.2;
   roundRect(ctx, x, y, w, h, r);
   ctx.fill();
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(15,118,110,0.28)';
+  ctx.strokeStyle = 'rgba(49,117,101,0.28)';
   ctx.lineWidth = 1;
   roundRect(ctx, x + 3, y + 3, w - 6, h - 6, Math.max(2, r - 3));
   ctx.stroke();
@@ -189,7 +189,7 @@ function drawItemIcon(ctx, itemId, x, y) {
 }
 
 function drawInventory(ctx, world) {
-  ctx.fillStyle = 'rgba(6,22,20,0.95)';
+  ctx.fillStyle = 'rgba(10,30,27,0.95)';
   ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 64);
   ctx.fillStyle = PALETTE.tealBright;
   ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 2);
@@ -197,14 +197,14 @@ function drawInventory(ctx, world) {
     const x = SLOT_X0 + i * SLOT_STEP;
     const y = SLOT_Y;
     const selected = world.selectedSlot === i && item.id !== 'empty';
-    ctx.fillStyle = selected ? 'rgba(255,238,196,0.98)' : 'rgba(246,238,218,0.92)';
-    ctx.strokeStyle = selected ? PALETTE.teal : 'rgba(15,118,110,0.55)';
+    ctx.fillStyle = selected ? 'rgba(246,240,226,0.98)' : 'rgba(246,240,226,0.92)';
+    ctx.strokeStyle = selected ? PALETTE.teal : 'rgba(49,117,101,0.55)';
     ctx.lineWidth = selected ? 2.5 : 1.5;
     roundRect(ctx, x, y, SLOT_W, SLOT_H, 8);
     ctx.fill();
     ctx.stroke();
     if (item.id === 'empty') {
-      ctx.strokeStyle = 'rgba(67,51,26,0.3)';
+      ctx.strokeStyle = 'rgba(48,39,25,0.3)';
       ctx.setLineDash([4, 4]);
       roundRect(ctx, x + 10, y + 10, 28, 28, 6);
       ctx.stroke();
@@ -217,7 +217,7 @@ function drawInventory(ctx, world) {
       ctx.fillText(item.label, x + 58, y + 29);
     }
   });
-  ctx.fillStyle = 'rgba(246,238,218,0.75)';
+  ctx.fillStyle = 'rgba(246,240,226,0.75)';
   ctx.font = '12px Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText('INVENTORY', SLOT_X0 + world.inventory.length * SLOT_STEP + 2, STRIP_Y + 38);
@@ -231,8 +231,8 @@ function drawTravelBar(ctx, world) {
   LOCATION_ORDER.forEach((id, i) => {
     const x = TRAVEL_X0 + i * TRAVEL_STEP;
     const here = world.location === id;
-    ctx.fillStyle = here ? 'rgba(246,238,218,0.95)' : 'rgba(13,44,40,0.85)';
-    ctx.strokeStyle = here ? PALETTE.teal : 'rgba(15,118,110,0.5)';
+    ctx.fillStyle = here ? 'rgba(246,240,226,0.95)' : 'rgba(24,64,57,0.85)';
+    ctx.strokeStyle = here ? PALETTE.teal : 'rgba(49,117,101,0.5)';
     ctx.lineWidth = here ? 2 : 1.2;
     roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
     ctx.fill();
@@ -266,7 +266,7 @@ function drawTrust(ctx, world) {
   ctx.font = 'bold 12px Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText("PIP'S TRUST", x + 46, y + 20);
-  ctx.fillStyle = 'rgba(15,118,110,0.18)';
+  ctx.fillStyle = 'rgba(49,117,101,0.18)';
   roundRect(ctx, x + 46, y + 26, 130, 10, 5);
   ctx.fill();
   ctx.fillStyle = PALETTE.teal;
@@ -284,7 +284,7 @@ function drawHud(ctx, world) {
   ctx.fillStyle = PALETTE.amber;
   ctx.font = 'bold 24px Georgia, serif';
   ctx.fillText('LAST LIGHT', 24, 38);
-  ctx.fillStyle = 'rgba(216,239,234,0.8)';
+  ctx.fillStyle = 'rgba(246,240,226,0.8)';
   ctx.font = '12px Georgia, serif';
   const night = NIGHTS[world.night - 1];
   ctx.fillText(`GREY GULL LIGHTHOUSE · NIGHT ${night.n} OF 4 · ${LOCATIONS[world.location].label}`, 24, 58);
@@ -320,14 +320,14 @@ function drawHotspotRings(ctx, world, timeMs) {
     ctx.font = 'bold 12.5px Georgia, serif';
     const w = ctx.measureText(h.label).width + 20;
     const ly = Math.min(h.y + h.radius * 0.72 + 4, TRAVEL_Y - 28);
-    ctx.fillStyle = 'rgba(246,238,218,0.95)';
+    ctx.fillStyle = 'rgba(246,240,226,0.95)';
     roundRect(ctx, h.x - w / 2, ly, w, 21, 5);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(15,118,110,0.75)';
+    ctx.strokeStyle = 'rgba(49,117,101,0.75)';
     ctx.lineWidth = 1;
     roundRect(ctx, h.x - w / 2, ly, w, 21, 5);
     ctx.stroke();
-    ctx.fillStyle = '#43331a';
+    ctx.fillStyle = '#302719';
     ctx.textAlign = 'center';
     ctx.fillText(h.label, h.x, ly + 15);
   }
@@ -361,13 +361,13 @@ function drawCursorLabel(ctx, world) {
   const w = ctx.measureText(verb).width + 20;
   const x = Math.min(world.mouseX + 18, VIEW_WIDTH - w - 8);
   const y = Math.max(world.mouseY - 34, 8);
-  ctx.fillStyle = 'rgba(246,238,218,0.95)';
-  ctx.strokeStyle = 'rgba(15,118,110,0.8)';
+  ctx.fillStyle = 'rgba(246,240,226,0.95)';
+  ctx.strokeStyle = 'rgba(49,117,101,0.8)';
   ctx.lineWidth = 1.5;
   roundRect(ctx, x, y, w, 24, 6);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#43331a';
+  ctx.fillStyle = '#302719';
   ctx.textAlign = 'left';
   ctx.fillText(verb, x + 10, y + 17);
 }
@@ -379,7 +379,7 @@ function drawNightBanner(ctx, world, timeMs) {
   const fade = Math.min(1, (world.bannerUntil - timeMs) / 500);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, fade));
-  ctx.fillStyle = 'rgba(5,20,18,0.75)';
+  ctx.fillStyle = 'rgba(10,30,27,0.75)';
   ctx.fillRect(0, 108, VIEW_WIDTH, 92);
   ctx.fillStyle = PALETTE.tealBright;
   ctx.fillRect(0, 108, VIEW_WIDTH, 2);
@@ -397,7 +397,7 @@ function drawNightBanner(ctx, world, timeMs) {
 // The Night 4 choice: three endings as three buttons, the closed one
 // greyed with its reason written under it.
 function drawChoice(ctx, world) {
-  ctx.fillStyle = 'rgba(5,18,17,0.62)';
+  ctx.fillStyle = 'rgba(10,30,27,0.62)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   const px = 290;
   const py = 196;
@@ -417,7 +417,7 @@ function drawChoice(ctx, world) {
   ENDINGS.forEach((e, i) => {
     const y = CHOICE_Y0 + i * CHOICE_STEP;
     const open = endingAvailable(world, i);
-    ctx.fillStyle = open ? 'rgba(15,118,110,0.14)' : 'rgba(90,100,95,0.22)';
+    ctx.fillStyle = open ? 'rgba(49,117,101,0.14)' : 'rgba(90,100,95,0.22)';
     ctx.strokeStyle = open ? PALETTE.teal : 'rgba(120,130,125,0.5)';
     ctx.lineWidth = open ? 2 : 1.2;
     roundRect(ctx, CHOICE_X, y, CHOICE_W, CHOICE_H, 10);
@@ -449,7 +449,7 @@ function drawLogbook(ctx, world) {
   ctx.font = 'bold 19px Georgia, serif';
   ctx.fillText('THE GREY GULL LOG', bx + 64, by + 58);
   ctx.font = '15px Georgia, serif';
-  ctx.fillStyle = '#5a4630';
+  ctx.fillStyle = '#4a3a20';
   ctx.fillText(`Night ${world.night} of 4 · Trust ${world.trust} / 100`, bx + 64, by + 82);
   ctx.font = '14.5px Georgia, serif';
   ctx.fillStyle = '#3d2c14';
@@ -469,7 +469,7 @@ function drawLogbook(ctx, world) {
   ctx.font = 'bold 19px Georgia, serif';
   ctx.fillText('PIP REMEMBERS', rx, by + 58);
   ctx.font = '15px Georgia, serif';
-  ctx.fillStyle = '#5a4630';
+  ctx.fillStyle = '#4a3a20';
   ctx.fillText('The gull forgets nothing. Ever.', rx, by + 82);
   ctx.font = '14.5px Georgia, serif';
   ctx.fillStyle = '#3d2c14';
@@ -484,7 +484,7 @@ function drawLogbook(ctx, world) {
     my = wrapText(ctx, mem, rx + 22, my, bw / 2 - 110, 20, 2) + 8;
     if (my > by + bh - 40) break;
   }
-  ctx.fillStyle = 'rgba(245,230,200,0.85)';
+  ctx.fillStyle = 'rgba(246,240,226,0.85)';
   ctx.font = '15px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText('Click anywhere to close the book', VIEW_WIDTH / 2, by + bh + 34);
@@ -493,8 +493,8 @@ function drawLogbook(ctx, world) {
 // One ending card for the gallery: lit and named when found, dark and
 // secret while the light keeps it.
 function drawEndingCard(ctx, e, x, y, w, h, found) {
-  ctx.fillStyle = found ? 'rgba(246,238,218,0.96)' : 'rgba(8,30,28,0.94)';
-  ctx.strokeStyle = found ? PALETTE.teal : 'rgba(15,118,110,0.4)';
+  ctx.fillStyle = found ? 'rgba(246,240,226,0.96)' : 'rgba(38,91,81,0.92)';
+  ctx.strokeStyle = found ? PALETTE.teal : 'rgba(49,117,101,0.7)';
   ctx.lineWidth = found ? 2.5 : 1.5;
   roundRect(ctx, x, y, w, h, 12);
   ctx.fill();
@@ -518,17 +518,17 @@ function drawEndingCard(ctx, e, x, y, w, h, found) {
     ctx.fillRect(x + 14, y + 14, w - 28, 138);
   }
   if (!found) {
-    ctx.fillStyle = 'rgba(4,16,15,0.8)';
+    ctx.fillStyle = 'rgba(8,26,23,0.55)';
     ctx.fillRect(x + 14, y + 14, w - 28, 138);
   }
   ctx.restore();
   ctx.textAlign = 'center';
-  ctx.fillStyle = found ? PALETTE.teal : 'rgba(216,239,234,0.5)';
+  ctx.fillStyle = found ? PALETTE.teal : 'rgba(246,240,226,0.5)';
   ctx.font = 'bold 19px Georgia, serif';
   const title = found ? e.title : '· · ·';
   wrapText(ctx, title, gx, y + 198, w - 32, 23, 2);
   ctx.font = '15px Georgia, serif';
-  ctx.fillStyle = found ? PALETTE.ink : 'rgba(216,239,234,0.4)';
+  ctx.fillStyle = found ? PALETTE.ink : 'rgba(246,240,226,0.4)';
   const line = found ? e.line : 'Not yet found — the light keeps its secrets.';
   wrapText(ctx, line, gx, y + 242, w - 32, 20, 3);
 }
@@ -537,7 +537,7 @@ function drawEndingCard(ctx, e, x, y, w, h, found) {
 // this player has found.
 function drawGallery(ctx, world) {
   drawPainting(ctx, 'cover');
-  ctx.fillStyle = 'rgba(5,18,17,0.74)';
+  ctx.fillStyle = 'rgba(10,30,27,0.40)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.amber;
@@ -553,27 +553,27 @@ function drawGallery(ctx, world) {
   ENDINGS.forEach((e, i) => {
     drawEndingCard(ctx, e, x0 + i * (cw + gap), 240, cw, ch, endingsSeen.has(e.id));
   });
-  ctx.fillStyle = 'rgba(245,230,200,0.85)';
+  ctx.fillStyle = 'rgba(246,240,226,0.85)';
   ctx.font = '16px Georgia, serif';
   ctx.fillText('Click anywhere to return', VIEW_WIDTH / 2, 610);
   void world;
 }
 
 function drawTitle(ctx, world) {
-  ctx.fillStyle = 'rgba(6,20,19,0.45)';
-  ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  ctx.fillStyle = 'rgba(246,240,226,0.38)';
+  ctx.fillRect(0, 96, VIEW_WIDTH, 196);
   ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = PALETTE.ink;
   ctx.font = 'bold 58px Georgia, serif';
   ctx.fillText('THE LAST LIGHTKEEPER', VIEW_WIDTH / 2, 168);
-  ctx.fillStyle = PALETTE.cream;
+  ctx.fillStyle = 'rgba(48,39,25,0.85)';
   ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText('A lighthouse. A seagull. Four nights to keep the light alive.', VIEW_WIDTH / 2, 206);
-  ctx.fillStyle = 'rgba(216,239,234,0.92)';
+  ctx.fillStyle = 'rgba(38,91,81,0.95)';
   ctx.font = 'bold 17px Georgia, serif';
   ctx.fillText('POINT & CLICK ADVENTURE · 4 NIGHTS · 4 LOCATIONS · 3 ENDINGS', VIEW_WIDTH / 2, 244);
   ctx.font = '15px Georgia, serif';
-  ctx.fillStyle = 'rgba(216,239,234,0.78)';
+  ctx.fillStyle = 'rgba(48,39,25,0.75)';
   ctx.fillText('Seagull memory · Trust · A logbook that grows · ~30–45 min', VIEW_WIDTH / 2, 270);
   // The strip of four nights: the whole arc, readable at a glance.
   const cw = 264;
@@ -583,7 +583,7 @@ function drawTitle(ctx, world) {
   NIGHTS.forEach((n, i) => {
     const x = x0 + i * (cw + gap);
     const y = 306;
-    ctx.fillStyle = 'rgba(246,238,218,0.94)';
+    ctx.fillStyle = 'rgba(246,240,226,0.94)';
     ctx.strokeStyle = PALETTE.teal;
     ctx.lineWidth = 1.8;
     roundRect(ctx, x, y, cw, ch, 10);
@@ -595,23 +595,23 @@ function drawTitle(ctx, world) {
     ctx.fillStyle = PALETTE.ink;
     ctx.font = 'bold 16px Georgia, serif';
     wrapText(ctx, n.title, x + cw / 2, y + 58, cw - 28, 20, 2);
-    ctx.fillStyle = 'rgba(67,51,26,0.65)';
+    ctx.fillStyle = 'rgba(48,39,25,0.65)';
     ctx.font = '12.5px Georgia, serif';
     const beat = ['Light the lamp', 'Weather the storm', 'Save the wreck', 'Choose the light'][i];
     ctx.fillText(beat, x + cw / 2, y + ch - 14);
   });
   // The two buttons.
-  ctx.fillStyle = 'rgba(255,238,196,0.22)';
-  ctx.strokeStyle = PALETTE.amber;
+  ctx.fillStyle = 'rgba(38,91,81,0.95)';
+  ctx.strokeStyle = '#265b51';
   ctx.lineWidth = 2.5;
   roundRect(ctx, TITLE_BEGIN.x, TITLE_BEGIN.y, TITLE_BEGIN.w, TITLE_BEGIN.h, 12);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = PALETTE.cream;
   ctx.font = 'bold 22px Georgia, serif';
   ctx.fillText('BEGIN THE FIRST NIGHT', VIEW_WIDTH / 2, TITLE_BEGIN.y + 36);
   ctx.fillStyle = 'rgba(8,28,26,0.88)';
-  ctx.strokeStyle = 'rgba(216,239,234,0.5)';
+  ctx.strokeStyle = 'rgba(246,240,226,0.5)';
   ctx.lineWidth = 1.5;
   roundRect(ctx, TITLE_GALLERY.x, TITLE_GALLERY.y, TITLE_GALLERY.w, TITLE_GALLERY.h, 10);
   ctx.fill();
@@ -619,7 +619,7 @@ function drawTitle(ctx, world) {
   ctx.fillStyle = PALETTE.cream;
   ctx.font = '16px Georgia, serif';
   ctx.fillText(`THE THREE ENDINGS — ${endingsSeen.size} OF 3 FOUND`, VIEW_WIDTH / 2, TITLE_GALLERY.y + 27);
-  ctx.fillStyle = 'rgba(216,239,234,0.65)';
+  ctx.fillStyle = 'rgba(246,240,226,0.8)';
   ctx.font = '13px Georgia, serif';
   ctx.fillText('Click a place, a thing, a gull. The gull remembers.', VIEW_WIDTH / 2, 716);
   void world;
@@ -633,7 +633,7 @@ const ENDING_PIP_LINES = {
 
 function drawEnding(ctx, world) {
   const e = ENDINGS.find((en) => en.id === world.endingId) || ENDINGS[0];
-  ctx.fillStyle = 'rgba(6,20,19,0.5)';
+  ctx.fillStyle = 'rgba(10,30,27,0.45)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   const w = 680;
   const x = (VIEW_WIDTH - w) / 2;
@@ -644,7 +644,7 @@ function drawEnding(ctx, world) {
   ctx.fill();
   drawPanel(ctx, x, y, w, h, 14);
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(67,51,26,0.65)';
+  ctx.fillStyle = 'rgba(48,39,25,0.65)';
   ctx.font = '14px Georgia, serif';
   ctx.fillText('THE FOUR NIGHTS ARE KEPT', VIEW_WIDTH / 2, y + 40);
   ctx.fillStyle = PALETTE.teal;
@@ -654,30 +654,30 @@ function drawEnding(ctx, world) {
   ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText(e.line, VIEW_WIDTH / 2, y + 128);
   ctx.font = '17px Georgia, serif';
-  ctx.fillStyle = '#5a4630';
+  ctx.fillStyle = '#4a3a20';
   wrapText(ctx, ENDING_PIP_LINES[e.id] || '', VIEW_WIDTH / 2, y + 168, w - 100, 23, 2);
   const seconds = Math.max(1, Math.round((world.endingAt - world.startedAt) / 1000));
-  ctx.fillStyle = 'rgba(67,51,26,0.82)';
+  ctx.fillStyle = 'rgba(48,39,25,0.82)';
   ctx.font = '15px Georgia, serif';
   ctx.fillText(
     `4 nights · ${world.clicks} clicks · ${seconds} seconds · Trust ${world.trust} / 100 · Pip remembers ${world.pipMemory.length} things`,
     VIEW_WIDTH / 2, y + 226,
   );
-  ctx.fillStyle = 'rgba(67,51,26,0.62)';
+  ctx.fillStyle = 'rgba(48,39,25,0.62)';
   ctx.font = '14px Georgia, serif';
   ctx.fillText(`${endingsSeen.size} of 3 endings found`, VIEW_WIDTH / 2, y + 254);
   // The two buttons.
-  ctx.fillStyle = 'rgba(255,238,196,0.2)';
-  ctx.strokeStyle = PALETTE.amber;
+  ctx.fillStyle = 'rgba(38,91,81,0.95)';
+  ctx.strokeStyle = '#265b51';
   ctx.lineWidth = 2;
   roundRect(ctx, ENDING_AGAIN.x, ENDING_AGAIN.y, ENDING_AGAIN.w, ENDING_AGAIN.h, 10);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = PALETTE.cream;
   ctx.font = 'bold 17px Georgia, serif';
   ctx.fillText('PLAY AGAIN', ENDING_AGAIN.x + ENDING_AGAIN.w / 2, ENDING_AGAIN.y + 31);
   ctx.fillStyle = 'rgba(8,28,26,0.88)';
-  ctx.strokeStyle = 'rgba(216,239,234,0.5)';
+  ctx.strokeStyle = 'rgba(246,240,226,0.5)';
   ctx.lineWidth = 1.5;
   roundRect(ctx, ENDING_GALLERY.x, ENDING_GALLERY.y, ENDING_GALLERY.w, ENDING_GALLERY.h, 10);
   ctx.fill();

@@ -4,24 +4,25 @@
 export const VIEW_WIDTH = 1280;
 export const VIEW_HEIGHT = 800;
 
-// TEAL & CREAM palette (v3.1): deep teal night, cream-gold light,
-// cream paper bound in teal — the almanac language of the winners.
+// TEAL & CREAM palette (v4.1): the measured europa-nova/Jadewater family —
+// page cream #f6f0e2, inner-card cream #ede7d8, binding teal #317565,
+// deep teal #265b51, text brown #302719. Cream is the light; teal binds.
 export const PALETTE = {
-  indigoDeep: '#0a201e',
-  indigo: '#0f2f2c',
-  steel: '#1d4a44',
-  steelLight: '#2f6a61',
-  amber: '#ffeec4',
+  indigoDeep: '#081613',
+  indigo: '#14332d',
+  steel: '#265b51',
+  steelLight: '#317565',
+  amber: '#f6f0e2',
   brass: '#d9a94f',
   brassDark: '#8a6a2a',
-  cream: '#f6eeda',
-  stormWhite: '#d8efea',
+  cream: '#f6f0e2',
+  stormWhite: '#f6f0e2',
   floor: '#241a12',
   floorLight: '#33261a',
-  dialog: '#0a201e',
-  teal: '#0f766e',
-  tealBright: '#2aa198',
-  ink: '#43331a',
+  dialog: '#0a1a17',
+  teal: '#317565',
+  tealBright: '#438a77',
+  ink: '#302719',
 };
 
 // Where the lamp room sits (v1 geometry, unchanged).
