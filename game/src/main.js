@@ -1,10 +1,12 @@
 // LAST LIGHT — the boot, the loop and the screens. One click means walk and
 // then use, together: Wren crosses the room to the hotspot and the answer
-// happens when she arrives, never before.
+// happens when she arrives, never before. Travel between the four places
+// is one click on the bar; the book opens and closes with one click; the
+// last night's choice is three buttons and no take-backs.
 
-import { VIEW_WIDTH, VIEW_HEIGHT, HOTSPOTS, WALK_SPEED_PX_PER_SEC, ENDING_RESTART_DELAY_MS } from './config.js';
-import { freshWorld, selectedItem } from './world.js';
-import { LINES, say, useHotspot } from './story.js';
+import { VIEW_WIDTH, VIEW_HEIGHT, LOCATIONS, WALK_SPEED_PX_PER_SEC, ENDING_RESTART_DELAY_MS } from './config.js';
+import { freshWorld, selectedItem, activeHotspots } from './world.js';
+import { LINES, say, useHotspot, chooseEnding } from './story.js';
 import { renderFrame } from './render.js';
 import { attachInput } from './input.js';
 import { playSound } from './audio.js';
@@ -37,7 +39,8 @@ function announce(text) {
 
 // Send Wren walking to a hotspot; the use waits until she arrives.
 function walkToUse(hotspotId) {
-  const h = HOTSPOTS[hotspotId];
+  const h = activeHotspots(world)[hotspotId];
+  if (!h) return;
   world.walkTargetX = h.standX;
   world.pendingUse = hotspotId;
   world.walking = true;
@@ -56,24 +59,82 @@ function arriveAndUse() {
   announce(world.dialog.text);
 }
 
-function onTap(x, y, hotspotId, slot) {
-  // The title screen: any click begins the night.
+// Walk the story to another place: the walk in progress is forgotten, the
+// dialogue closes, and Wren arrives at the new place's threshold.
+function travelTo(locationId) {
+  if (locationId === world.location) return;
+  world.location = locationId;
+  world.wrenX = LOCATIONS[locationId].enterX;
+  world.walkTargetX = null;
+  world.pendingUse = null;
+  world.walking = false;
+  world.selectedSlot = -1;
+  world.dialogShown = false;
+  playSound('click');
+  announce(`Wren goes to ${LOCATIONS[locationId].label.toLowerCase()}.`);
+}
+
+function startRun() {
+  const fresh = freshWorld();
+  Object.assign(world, fresh);
+  world.screen = 'play';
+  world.startedAt = Date.now();
+  say(world, 'WREN', LINES.opening);
+  announce(world.dialog.text);
+  playSound('click');
+}
+
+function restartNight() {
+  startRun();
+}
+
+function onTap(x, y, hotspotId, slot, ui) {
+  // The title screen: begin a run, or open the endings gallery.
   if (world.screen === 'title') {
-    world.screen = 'play';
-    world.startedAt = Date.now();
-    say(world, 'WREN', LINES.opening);
-    announce(world.dialog.text);
+    if (ui && ui.kind === 'begin') startRun();
+    else if (ui && ui.kind === 'titleGallery') {
+      world.screen = 'gallery';
+      playSound('page');
+    }
+    return;
+  }
+  // The gallery: any click returns to the title.
+  if (world.screen === 'gallery') {
+    world.screen = 'title';
     playSound('click');
     return;
   }
-  // The ending screen: a click after the guard restarts the night.
+  // The open logbook: any click closes it.
+  if (world.screen === 'logbook') {
+    world.screen = 'play';
+    playSound('page');
+    return;
+  }
+  // The ending screen: its two buttons, once the guard has passed.
   if (world.screen === 'ending') {
-    if (Date.now() - world.endingEnteredAt > ENDING_RESTART_DELAY_MS) {
-      restartNight();
+    if (Date.now() - world.endingEnteredAt <= ENDING_RESTART_DELAY_MS) return;
+    if (ui && ui.kind === 'again') restartNight();
+    else if (ui && ui.kind === 'endingGallery') {
+      world.screen = 'gallery';
+      playSound('page');
+    }
+    return;
+  }
+  // The Night 4 choice is up: only its buttons answer.
+  if (world.choiceOpen) {
+    if (ui && ui.kind === 'choice') {
+      const sound = chooseEnding(world, ui.index);
+      playSound(sound);
+      announce(world.dialog.text);
     }
     return;
   }
   world.clicks += 1;
+  // A travel chip: walk the story to another place.
+  if (ui && ui.kind === 'travel') {
+    travelTo(ui.id);
+    return;
+  }
   // An inventory slot: pick the item up, or put it back down.
   if (slot >= 0) {
     const item = world.inventory[slot];
@@ -91,17 +152,6 @@ function onTap(x, y, hotspotId, slot) {
   }
   // Anywhere else: the line is read, and the box closes.
   world.dialogShown = false;
-}
-
-function restartNight() {
-  const keepClicks = 0;
-  const fresh = freshWorld();
-  Object.assign(world, fresh);
-  world.clicks = keepClicks;
-  world.screen = 'play';
-  world.startedAt = Date.now();
-  say(world, 'WREN', LINES.opening);
-  announce(world.dialog.text);
 }
 
 attachInput(canvas, world, {

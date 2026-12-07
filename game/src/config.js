@@ -20,7 +20,7 @@ export const PALETTE = {
   dialog: '#10182b',
 };
 
-// Where the room sits.
+// Where the lamp room sits (v1 geometry, unchanged).
 export const ROOM = {
   floorY: 648,
   windowX: 150,
@@ -32,48 +32,140 @@ export const ROOM = {
   seaBottom: 560,
 };
 
-// The three hotspots. Each one: where it is, how big its click circle is,
-// where Wren stands to use it, and the verb the cursor shows.
+// The four nights. Each night opens a new beat of the story; the night and
+// its title are always visible in the HUD and on the cover.
+export const NIGHTS = [
+  { n: 1, title: 'THE LIGHT IS LIT' },
+  { n: 2, title: 'THE STORM GLASS' },
+  { n: 3, title: 'THE WRECK' },
+  { n: 4, title: 'THE LAST NIGHT' },
+];
+
+// The four locations Wren can walk between, and where she arrives in each.
+export const LOCATIONS = {
+  lamp: { id: 'lamp', label: 'LAMP ROOM', enterX: 260 },
+  gallery: { id: 'gallery', label: 'OUTER GALLERY', enterX: 620 },
+  cottage: { id: 'cottage', label: "KEEPER'S COTTAGE", enterX: 300 },
+  shore: { id: 'shore', label: 'THE SHORE', enterX: 240 },
+};
+export const LOCATION_ORDER = ['lamp', 'gallery', 'cottage', 'shore'];
+
+// Every hotspot in the game. Each one: the location it lives in, where it
+// is, how big its click circle is, where Wren stands to use it, and the
+// verb the cursor shows. Pip's lamp-room perch is the v1 position; on
+// Night 2 he shelters on the gallery rail instead (see PIP_GALLERY).
 export const HOTSPOTS = {
   lens: {
-    id: 'lens',
-    label: 'THE LENS',
-    x: 888,
-    y: 330,
-    radius: 132,
-    standX: 760,
-    verb: 'Use the lens',
-    verbWithFlint: 'Strike the flint',
+    id: 'lens', loc: 'lamp', label: 'THE LENS',
+    x: 888, y: 330, radius: 132, standX: 760,
+    verb: 'Use the lens', verbWithFlint: 'Strike the flint',
   },
   logbook: {
-    id: 'logbook',
-    label: 'THE LOGBOOK',
-    x: 228,
-    y: 612,
-    radius: 96,
-    standX: 300,
+    id: 'logbook', loc: 'lamp', label: 'THE LOGBOOK',
+    x: 228, y: 612, radius: 96, standX: 300,
     verb: 'Read the logbook',
   },
   pip: {
-    id: 'pip',
-    label: 'PIP',
-    x: 1088,
-    y: 468,
-    radius: 74,
-    standX: 960,
-    verb: 'Talk to Pip',
-    verbWithKey: 'Give the brass key',
+    id: 'pip', loc: 'lamp', label: 'PIP',
+    x: 1088, y: 468, radius: 74, standX: 960,
+    verb: 'Talk to Pip', verbWithKey: 'Give the brass key',
+  },
+  flarebox: {
+    id: 'flarebox', loc: 'gallery', label: 'FLARE LOCKER',
+    x: 1050, y: 560, radius: 84, standX: 940,
+    verb: 'Open the flare locker',
+  },
+  rail: {
+    id: 'rail', loc: 'gallery', label: 'THE RAIL',
+    x: 620, y: 470, radius: 110, standX: 620,
+    verb: 'Look out to sea',
+  },
+  stormglass: {
+    id: 'stormglass', loc: 'cottage', label: 'STORM GLASS',
+    x: 1052, y: 300, radius: 84, standX: 950,
+    verb: 'Read the storm glass',
+  },
+  cupboard: {
+    id: 'cupboard', loc: 'cottage', label: 'THE CUPBOARD',
+    x: 300, y: 430, radius: 110, standX: 420,
+    verb: 'Open the cupboard',
+  },
+  pantry: {
+    id: 'pantry', loc: 'cottage', label: 'THE PANTRY',
+    x: 640, y: 380, radius: 92, standX: 640,
+    verb: 'Search the pantry',
+  },
+  wreck: {
+    id: 'wreck', loc: 'shore', label: 'THE WRECK',
+    x: 900, y: 430, radius: 130, standX: 740,
+    verb: 'Search the wreck',
+  },
+  tam: {
+    id: 'tam', loc: 'shore', label: 'THE SURVIVOR',
+    x: 430, y: 560, radius: 84, standX: 540,
+    verb: 'Speak to the survivor',
   },
 };
+
+// Pip's Night 2 perch: the gallery rail, out of the storm's worst teeth.
+export const PIP_GALLERY = { x: 330, y: 446, standX: 440 };
+
+// The three endings, exactly as the cover promises them. `needs` is checked
+// by the story when the choice is offered on Night 4.
+export const ENDINGS = [
+  { id: 'endures', title: 'THE LIGHT ENDURES', line: 'Stay. Keep the light.' },
+  { id: 'remembers', title: 'THE COAST REMEMBERS', line: 'Let go. Pass the light.' },
+  { id: 'dark', title: 'THE DARK WATER', line: 'Alone in the dark.' },
+];
+
+// Trust: Pip's measure of Wren, 0..100, starting at a wary 50.
+export const TRUST_START = 50;
+export const TRUST_ENDING_B_MIN = 60;
 
 // Walk: about 0.6 s across the room, never instant in play.
 export const WALK_SPEED_PX_PER_SEC = 620;
 export const WREN_START_X = 260;
 export const WREN_Y = 668;
 
-// The ending screen only restarts on a tap that arrives this long after it
-// appeared, so the tap that lit the lamp never also restarts the game.
+// The ending screen only answers a tap that arrives this long after it
+// appeared, so the tap that chose the ending never also restarts the game.
 export const ENDING_RESTART_DELAY_MS = 400;
+
+// How long a "NIGHT n" banner rests on the screen after a night turns.
+export const NIGHT_BANNER_MS = 2600;
+
+// --- UI geometry shared by render.js (drawing) and input.js (hit tests) ---
+
+// The inventory strip along the bottom, and its slots.
+export const STRIP_Y = VIEW_HEIGHT - 64;
+export const SLOT_X0 = 24;
+export const SLOT_STEP = 150;
+export const SLOT_W = 136;
+export const SLOT_H = 48;
+export const SLOT_Y = STRIP_Y + 8;
+export const MAX_SLOTS = 4;
+
+// The travel bar just above the inventory strip: one chip per location.
+export const TRAVEL_Y = VIEW_HEIGHT - 64 - 36;
+export const TRAVEL_H = 28;
+export const TRAVEL_X0 = 24;
+export const TRAVEL_STEP = 196;
+export const TRAVEL_W = 186;
+
+// The title screen's two buttons.
+export const TITLE_BEGIN = { x: 440, y: 560, w: 400, h: 54 };
+export const TITLE_GALLERY = { x: 440, y: 628, w: 400, h: 42 };
+
+// The ending screen's two buttons.
+export const ENDING_AGAIN = { x: 330, y: 566, w: 290, h: 48 };
+export const ENDING_GALLERY = { x: 660, y: 566, w: 290, h: 48 };
+
+// The Night 4 choice panel: three buttons, one per ending.
+export const CHOICE_X = 340;
+export const CHOICE_W = 600;
+export const CHOICE_H = 54;
+export const CHOICE_Y0 = 300;
+export const CHOICE_STEP = 68;
 
 // Shot staging: the ending shot reports a fixed, honest solve time.
 export const SHOT_ENDING_SECONDS = 71;
