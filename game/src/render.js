@@ -575,8 +575,22 @@ function drawNightBanner(ctx, world, timeMs) {
   const fade = Math.min(1, (world.bannerUntil - timeMs) / 500);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, fade));
-  // v4.4: no teal band — the night's name sits on the scene itself,
-  // held readable by a thin neutral dark shadow, never a teal wash.
+  // v4.6.3: the same neutral dark glass as the cover banner, behind
+  // the night's name — this pair of lines crosses the bright hanging
+  // lantern on Night 2, the weakest contrast point in the game; the
+  // glass (never a teal wash, per v4.4) lifts both lines off it.
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 34px Georgia, serif';
+  const nightW = ctx.measureText(`NIGHT ${night.n}`).width;
+  ctx.font = '19px Georgia, serif';
+  const nightTitleW = ctx.measureText(night.title).width;
+  const nbW = Math.max(nightW, nightTitleW) + 56;
+  ctx.fillStyle = 'rgba(10,16,18,0.58)';
+  ctx.strokeStyle = 'rgba(246,240,226,0.25)';
+  ctx.lineWidth = 1.2;
+  roundRect(ctx, (VIEW_WIDTH - nbW) / 2, 106, nbW, 92, 12);
+  ctx.fill();
+  ctx.stroke();
   ctx.shadowColor = 'rgba(0,0,0,0.6)';
   ctx.shadowBlur = 5;
   ctx.shadowOffsetY = 1;
@@ -758,11 +772,30 @@ function drawGallery(ctx, world) {
 function drawTitle(ctx, world) {
   ctx.fillStyle = 'rgba(6,20,19,0.45)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-  // v4.4: the title banner's teal is gone (owner's call) — the game's
-  // name sits directly on the painted night sky, page-cream letters
-  // held off the clouds by a soft neutral dark shadow. No band, no
-  // wash, no bright teal accent anywhere in the title block.
+  // v4.6.3: the owner's word — a banner for the title and subtitle so
+  // the text stands out. Not the rejected teal band (v4.4) and not the
+  // rejected cream (v4.2): a NEUTRAL DARK GLASS panel, the game's own
+  // floating-glass language, sized from the measured text. The feature
+  // and memory lines stay outside it, as the owner named only the
+  // title and its subtitle.
   ctx.textAlign = 'center';
+  ctx.font = 'bold 58px Georgia, serif';
+  const titleW = ctx.measureText('THE LAST LIGHTKEEPER').width;
+  ctx.font = '21px Georgia, serif';
+  const subW = Math.max(
+    ctx.measureText('FOUR NIGHTS TO KEEP THE LIGHT ALIVE —').width,
+    ctx.measureText('EVERY SHIP AT SEA IS COMING HOME BY IT, AND THE GULL REMEMBERS EVERY CHOICE YOU MAKE.').width,
+  );
+  const bannerW = Math.max(titleW, subW) + 76;
+  const bannerX = (VIEW_WIDTH - bannerW) / 2;
+  const bannerY = 102;
+  const bannerH = 142;
+  ctx.fillStyle = 'rgba(10,16,18,0.62)';
+  ctx.strokeStyle = 'rgba(246,240,226,0.28)';
+  ctx.lineWidth = 1.2;
+  roundRect(ctx, bannerX, bannerY, bannerW, bannerH, 16);
+  ctx.fill();
+  ctx.stroke();
   ctx.shadowColor = 'rgba(0,0,0,0.55)';
   ctx.shadowBlur = 7;
   ctx.shadowOffsetY = 2;
