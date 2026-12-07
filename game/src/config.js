@@ -4,23 +4,25 @@
 export const VIEW_WIDTH = 1280;
 export const VIEW_HEIGHT = 800;
 
-// TEAL & CREAM palette (v3.1): deep teal night, cream-gold light,
-// cream paper bound in teal — the almanac language of the winners.
+// TEAL & CREAM palette (v3.1; v4.3 aligned to the measured europa-nova
+// pairing): the banners and bars are europa-nova's deep teal #265b51 with
+// page-cream #f6f0e2 text and binding teal #317565 — the teal that is
+// proven to sit with cream. No sage, no green-yellow anywhere.
 export const PALETTE = {
   indigoDeep: '#0a201e',
   indigo: '#0f2f2c',
-  steel: '#1d4a44',
-  steelLight: '#2f6a61',
+  steel: '#265b51',
+  steelLight: '#317565',
   amber: '#ffeec4',
   brass: '#d9a94f',
   brassDark: '#8a6a2a',
-  cream: '#f6eeda',
+  cream: '#f6f0e2',
   stormWhite: '#d8efea',
   floor: '#241a12',
   floorLight: '#33261a',
   dialog: '#0a201e',
-  teal: '#0f766e',
-  tealBright: '#2aa198',
+  teal: '#317565',
+  tealBright: '#317565',
   ink: '#43331a',
 };
 
