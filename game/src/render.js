@@ -25,10 +25,12 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// The banner colours (v4.3): every horizontal UI bar — title band, night
-// banner, travel bar, inventory strip — is europa-nova's deep teal
-// #265b51, the teal proven to combine with cream, with page-cream
-// #f6f0e2 text and binding teal #317565 accents. No sage, no green-yellow.
+// The bar colours (v4.3, narrowed in v4.4): the travel bar and the
+// inventory strip keep europa-nova's deep teal #265b51, the teal proven
+// to combine with cream, with page-cream #f6f0e2 text and binding teal
+// #317565 accents. No sage, no green-yellow. The title band and the
+// night banner lost their teal fill in v4.4 (owner's call): their text
+// now sits directly on the painted night under a soft neutral shadow.
 const BANNER_DEEP = 'rgba(38,91,81,0.95)';
 const BANNER_TAB_OFF = 'rgba(30,71,62,0.9)';
 const BANNER_CREAM = '#f6f0e2';
@@ -388,11 +390,11 @@ function drawNightBanner(ctx, world, timeMs) {
   const fade = Math.min(1, (world.bannerUntil - timeMs) / 500);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, fade));
-  ctx.fillStyle = 'rgba(38,91,81,0.9)';
-  ctx.fillRect(0, 108, VIEW_WIDTH, 92);
-  ctx.fillStyle = PALETTE.tealBright;
-  ctx.fillRect(0, 108, VIEW_WIDTH, 2);
-  ctx.fillRect(0, 198, VIEW_WIDTH, 2);
+  // v4.4: no teal band — the night's name sits on the scene itself,
+  // held readable by a thin neutral dark shadow, never a teal wash.
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetY = 1;
   ctx.textAlign = 'center';
   ctx.fillStyle = BANNER_CREAM;
   ctx.font = 'bold 34px Georgia, serif';
@@ -571,26 +573,30 @@ function drawGallery(ctx, world) {
 function drawTitle(ctx, world) {
   ctx.fillStyle = 'rgba(6,20,19,0.45)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-  // The title banner: a band of deep teal laid across the cove, the
-  // game's name printed on it in page cream — europa-nova's pairing.
-  ctx.fillStyle = 'rgba(38,91,81,0.94)';
-  ctx.fillRect(0, 102, VIEW_WIDTH, 186);
-  ctx.fillStyle = BANNER_TEAL;
-  ctx.fillRect(0, 102, VIEW_WIDTH, 3);
-  ctx.fillRect(0, 285, VIEW_WIDTH, 3);
+  // v4.4: the title banner's teal is gone (owner's call) — the game's
+  // name sits directly on the painted night sky, page-cream letters
+  // held off the clouds by a soft neutral dark shadow. No band, no
+  // wash, no bright teal accent anywhere in the title block.
   ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetY = 2;
   ctx.fillStyle = BANNER_CREAM;
   ctx.font = 'bold 58px Georgia, serif';
   ctx.fillText('THE LAST LIGHTKEEPER', VIEW_WIDTH / 2, 168);
   ctx.fillStyle = PALETTE.cream;
   ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText('A lighthouse. A seagull. Four nights to keep the light alive.', VIEW_WIDTH / 2, 206);
+  ctx.shadowBlur = 5;
   ctx.fillStyle = 'rgba(246,240,226,0.92)';
   ctx.font = 'bold 17px Georgia, serif';
   ctx.fillText('POINT & CLICK ADVENTURE · 4 NIGHTS · 4 LOCATIONS · 3 ENDINGS', VIEW_WIDTH / 2, 244);
   ctx.font = '15px Georgia, serif';
   ctx.fillStyle = 'rgba(246,240,226,0.72)';
   ctx.fillText('Seagull memory · Trust · A logbook that grows · ~30–45 min', VIEW_WIDTH / 2, 270);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
   // The strip of four nights: the whole arc, readable at a glance.
   const cw = 264;
   const ch = 118;
