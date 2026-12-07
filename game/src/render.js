@@ -25,6 +25,16 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+// The banner colours (v4.2): every horizontal UI bar is a strip of the
+// same cream paper the panels are printed on — page cream, dark brown
+// ink, teal binding — measured from the europa-nova/Jadewater frame.
+// The scenes behind the bars keep the v4 palette untouched.
+const BANNER_CREAM = 'rgba(246,240,226,0.97)';
+const BANNER_CREAM_INNER = 'rgba(237,231,216,0.95)';
+const BANNER_INK = '#302719';
+const BANNER_TEAL = '#317565';
+const BANNER_TEAL_DEEP = '#265b51';
+
 // A page of the keeper's almanac: full cream paper bound in teal, dark
 // brown ink on top — the winners' UI material, a printed page laid over
 // the painted night.
@@ -189,9 +199,9 @@ function drawItemIcon(ctx, itemId, x, y) {
 }
 
 function drawInventory(ctx, world) {
-  ctx.fillStyle = 'rgba(6,22,20,0.95)';
+  ctx.fillStyle = BANNER_CREAM;
   ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 64);
-  ctx.fillStyle = PALETTE.tealBright;
+  ctx.fillStyle = BANNER_TEAL;
   ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 2);
   world.inventory.forEach((item, i) => {
     const x = SLOT_X0 + i * SLOT_STEP;
@@ -217,7 +227,7 @@ function drawInventory(ctx, world) {
       ctx.fillText(item.label, x + 58, y + 29);
     }
   });
-  ctx.fillStyle = 'rgba(246,238,218,0.75)';
+  ctx.fillStyle = 'rgba(48,39,25,0.7)';
   ctx.font = '12px Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText('INVENTORY', SLOT_X0 + world.inventory.length * SLOT_STEP + 2, STRIP_Y + 38);
@@ -226,25 +236,25 @@ function drawInventory(ctx, world) {
 // The travel bar: four chips, one per location; the lit one is where Wren
 // stands. This is the map — click a chip to walk the story there.
 function drawTravelBar(ctx, world) {
-  ctx.fillStyle = 'rgba(6,22,20,0.92)';
+  ctx.fillStyle = BANNER_CREAM;
   ctx.fillRect(0, TRAVEL_Y - 4, VIEW_WIDTH, TRAVEL_H + 8);
   LOCATION_ORDER.forEach((id, i) => {
     const x = TRAVEL_X0 + i * TRAVEL_STEP;
     const here = world.location === id;
-    ctx.fillStyle = here ? 'rgba(246,238,218,0.95)' : 'rgba(13,44,40,0.85)';
-    ctx.strokeStyle = here ? PALETTE.teal : 'rgba(15,118,110,0.5)';
+    ctx.fillStyle = here ? BANNER_TEAL_DEEP : BANNER_CREAM_INNER;
+    ctx.strokeStyle = here ? BANNER_TEAL_DEEP : 'rgba(49,117,101,0.55)';
     ctx.lineWidth = here ? 2 : 1.2;
     roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = here ? PALETTE.teal : PALETTE.cream;
+    ctx.fillStyle = here ? '#f6f0e2' : BANNER_INK;
     ctx.font = 'bold 12px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(LOCATIONS[id].label, x + TRAVEL_W / 2, TRAVEL_Y + 19);
   });
   // The night, riding the right end of the bar.
   const night = NIGHTS[world.night - 1];
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = BANNER_INK;
   ctx.font = 'bold 14px Georgia, serif';
   ctx.textAlign = 'right';
   ctx.fillText(`NIGHT ${night.n} — ${night.title}`, VIEW_WIDTH - 24, TRAVEL_Y + 19);
@@ -290,7 +300,7 @@ function drawHud(ctx, world) {
   ctx.fillText(`GREY GULL LIGHTHOUSE · NIGHT ${night.n} OF 4 · ${LOCATIONS[world.location].label}`, 24, 58);
   drawTrust(ctx, world);
   ctx.textAlign = 'right';
-  ctx.fillStyle = world.lit ? PALETTE.amber : PALETTE.cream;
+  ctx.fillStyle = world.lit ? BANNER_TEAL : BANNER_INK;
   ctx.font = '15px Georgia, serif';
   ctx.fillText(objectiveText(world), VIEW_WIDTH - 24, VIEW_HEIGHT - 26);
 }
@@ -379,16 +389,16 @@ function drawNightBanner(ctx, world, timeMs) {
   const fade = Math.min(1, (world.bannerUntil - timeMs) / 500);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, fade));
-  ctx.fillStyle = 'rgba(5,20,18,0.75)';
+  ctx.fillStyle = BANNER_CREAM;
   ctx.fillRect(0, 108, VIEW_WIDTH, 92);
-  ctx.fillStyle = PALETTE.tealBright;
+  ctx.fillStyle = BANNER_TEAL;
   ctx.fillRect(0, 108, VIEW_WIDTH, 2);
   ctx.fillRect(0, 198, VIEW_WIDTH, 2);
   ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = BANNER_INK;
   ctx.font = 'bold 34px Georgia, serif';
   ctx.fillText(`NIGHT ${night.n}`, VIEW_WIDTH / 2, 148);
-  ctx.fillStyle = PALETTE.cream;
+  ctx.fillStyle = BANNER_TEAL;
   ctx.font = '19px Georgia, serif';
   ctx.fillText(night.title, VIEW_WIDTH / 2, 180);
   ctx.restore();
@@ -562,18 +572,26 @@ function drawGallery(ctx, world) {
 function drawTitle(ctx, world) {
   ctx.fillStyle = 'rgba(6,20,19,0.45)';
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  // The title banner: a strip of cream paper bound in teal laid across
+  // the cove, the game's name printed on it in dark brown ink — the
+  // scene behind it keeps the v4 night untouched.
+  ctx.fillStyle = BANNER_CREAM;
+  ctx.fillRect(0, 102, VIEW_WIDTH, 186);
+  ctx.fillStyle = BANNER_TEAL;
+  ctx.fillRect(0, 102, VIEW_WIDTH, 3);
+  ctx.fillRect(0, 285, VIEW_WIDTH, 3);
   ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.amber;
+  ctx.fillStyle = BANNER_INK;
   ctx.font = 'bold 58px Georgia, serif';
   ctx.fillText('THE LAST LIGHTKEEPER', VIEW_WIDTH / 2, 168);
-  ctx.fillStyle = PALETTE.cream;
+  ctx.fillStyle = 'rgba(48,39,25,0.85)';
   ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText('A lighthouse. A seagull. Four nights to keep the light alive.', VIEW_WIDTH / 2, 206);
-  ctx.fillStyle = 'rgba(216,239,234,0.92)';
+  ctx.fillStyle = BANNER_TEAL;
   ctx.font = 'bold 17px Georgia, serif';
   ctx.fillText('POINT & CLICK ADVENTURE · 4 NIGHTS · 4 LOCATIONS · 3 ENDINGS', VIEW_WIDTH / 2, 244);
   ctx.font = '15px Georgia, serif';
-  ctx.fillStyle = 'rgba(216,239,234,0.78)';
+  ctx.fillStyle = 'rgba(48,39,25,0.72)';
   ctx.fillText('Seagull memory · Trust · A logbook that grows · ~30–45 min', VIEW_WIDTH / 2, 270);
   // The strip of four nights: the whole arc, readable at a glance.
   const cw = 264;
