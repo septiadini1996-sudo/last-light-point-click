@@ -1,6 +1,6 @@
-// LAST LIGHT — the paintings: every scene of Grey Gull is one whole
-// painting, generated as a single canvas of light and weather, never a
-// collage of cut-outs. This module only loads them; paint.js chooses.
+// LAST LIGHT — the illustrations: every scene of Grey Gull is one whole
+// flat-vector illustration, drawn as a single canvas of light and weather,
+// never a collage of cut-outs. This module only loads them; paint.js chooses.
 
 const FILES = {
   cover: 'cover.jpg',
@@ -35,9 +35,9 @@ const FILES = {
 
 export const IMAGES = {};
 
-// Load every painting before the first frame is drawn, so no frame ever
-// shows a half-arrived world. A painting that fails to arrive leaves its
-// key unset, and paint.js falls back to the deep indigo of the palette.
+// Load every illustration before the first frame is drawn, so no frame ever
+// shows a half-arrived world. An illustration that fails to arrive leaves its
+// key unset, and paint.js falls back to the deep teal of the palette.
 export function preloadAssets() {
   const jobs = Object.entries(FILES).map(([key, file]) => new Promise((resolve) => {
     const img = new Image();

@@ -4,7 +4,8 @@
 [![Rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/septiadini1996-sudo/last-light-point-click/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 [![Reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/septiadini1996-sudo/last-light-point-click/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 
-**LAST LIGHT** — a painted point-and-click adventure. Four nights at Grey
+**LAST LIGHT** — a flat-vector storybook point-and-click adventure, every
+scene one whole illustration in deep teal and cream. Four nights at Grey
 Gull Lighthouse with Wren, the last keeper, and Pip, a gull who forgets
 nothing. **4 nights · 4 locations · 3 endings** — a seagull who remembers
 your choices, a Trust meter he keeps on you, an inventory, and a logbook
