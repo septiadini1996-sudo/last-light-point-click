@@ -25,16 +25,18 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// The bar colours (v4.3, narrowed in v4.4): the travel bar and the
-// inventory strip keep europa-nova's deep teal #265b51, the teal proven
-// to combine with cream, with page-cream #f6f0e2 text and binding teal
-// #317565 accents. No sage, no green-yellow. The title band and the
-// night banner lost their teal fill in v4.4 (owner's call): their text
-// now sits directly on the painted night under a soft neutral shadow.
+// The bottom colours (v4.3 → v4.4 → v4.5): the owner's word across
+// three rounds is that NO solid band may cross the painting — not the
+// title band (gone in v4.4), not the travel bar or the inventory strip
+// (gone in v4.5). What remains floats on the scene itself: the one lit
+// travel pill keeps europa-nova's deep teal #265b51 with page-cream
+// #f6f0e2 text, unlit pills are neutral dark glass, and every floating
+// word is cream held readable by a soft neutral shadow.
 const BANNER_DEEP = 'rgba(38,91,81,0.95)';
-const BANNER_TAB_OFF = 'rgba(30,71,62,0.9)';
+const BANNER_TAB_OFF = 'rgba(12,20,22,0.55)';
 const BANNER_CREAM = '#f6f0e2';
 const BANNER_TEAL = '#317565';
+const FLOAT_SHADOW = 'rgba(0,0,0,0.6)';
 
 // A page of the keeper's almanac: full cream paper bound in teal, dark
 // brown ink on top — the winners' UI material, a printed page laid over
@@ -200,10 +202,8 @@ function drawItemIcon(ctx, itemId, x, y) {
 }
 
 function drawInventory(ctx, world) {
-  ctx.fillStyle = BANNER_DEEP;
-  ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 64);
-  ctx.fillStyle = PALETTE.tealBright;
-  ctx.fillRect(0, STRIP_Y, VIEW_WIDTH, 2);
+  // v4.5: no strip under the slots — the painting runs to the bottom
+  // edge of the frame and the cream slot cards float on it.
   world.inventory.forEach((item, i) => {
     const x = SLOT_X0 + i * SLOT_STEP;
     const y = SLOT_Y;
@@ -228,22 +228,44 @@ function drawInventory(ctx, world) {
       ctx.fillText(item.label, x + 58, y + 29);
     }
   });
-  ctx.fillStyle = 'rgba(246,240,226,0.85)';
+  // The word INVENTORY floats on the scene in cream on a neutral
+  // shadow. It starts past the last slot's own label, measured, so a
+  // long name ("LINEN CLOTH", "THE LAST WICK") can never run under it
+  // the way it did on the old strip.
+  const count = world.inventory.length;
+  let labelX = SLOT_X0 + count * SLOT_STEP + 2;
+  if (count > 0) {
+    const last = world.inventory[count - 1];
+    const lastX = SLOT_X0 + (count - 1) * SLOT_STEP;
+    let end = lastX + SLOT_W;
+    if (last.id !== 'empty') {
+      ctx.font = '13px Georgia, serif';
+      end = Math.max(end, lastX + 58 + ctx.measureText(last.label).width);
+    }
+    labelX = end + 14;
+  }
+  ctx.save();
+  ctx.shadowColor = FLOAT_SHADOW;
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 1;
+  ctx.fillStyle = BANNER_CREAM;
   ctx.font = '12px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText('INVENTORY', SLOT_X0 + world.inventory.length * SLOT_STEP + 2, STRIP_Y + 38);
+  ctx.fillText('INVENTORY', labelX, STRIP_Y + 38);
+  ctx.restore();
 }
 
-// The travel bar: four chips, one per location; the lit one is where Wren
-// stands. This is the map — click a chip to walk the story there.
+// The travel pills: four chips, one per location; the lit one is where
+// Wren stands. This is the map — click a chip to walk the story there.
+// v4.5: the bar behind them is gone; each pill floats on the painting
+// on its own — deep teal for the place Wren stands in, neutral dark
+// glass for the rest.
 function drawTravelBar(ctx, world) {
-  ctx.fillStyle = BANNER_DEEP;
-  ctx.fillRect(0, TRAVEL_Y - 4, VIEW_WIDTH, TRAVEL_H + 8);
   LOCATION_ORDER.forEach((id, i) => {
     const x = TRAVEL_X0 + i * TRAVEL_STEP;
     const here = world.location === id;
-    ctx.fillStyle = here ? 'rgba(49,117,101,0.97)' : BANNER_TAB_OFF;
-    ctx.strokeStyle = here ? BANNER_TEAL : 'rgba(49,117,101,0.55)';
+    ctx.fillStyle = here ? BANNER_DEEP : BANNER_TAB_OFF;
+    ctx.strokeStyle = here ? BANNER_TEAL : 'rgba(246,240,226,0.35)';
     ctx.lineWidth = here ? 2 : 1.2;
     roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
     ctx.fill();
@@ -253,12 +275,17 @@ function drawTravelBar(ctx, world) {
     ctx.textAlign = 'center';
     ctx.fillText(LOCATIONS[id].label, x + TRAVEL_W / 2, TRAVEL_Y + 19);
   });
-  // The night, riding the right end of the bar.
+  // The night, floating at the right end where the bar used to run.
   const night = NIGHTS[world.night - 1];
+  ctx.save();
+  ctx.shadowColor = FLOAT_SHADOW;
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 1;
   ctx.fillStyle = BANNER_CREAM;
   ctx.font = 'bold 14px Georgia, serif';
   ctx.textAlign = 'right';
   ctx.fillText(`NIGHT ${night.n} — ${night.title}`, VIEW_WIDTH - 24, TRAVEL_Y + 19);
+  ctx.restore();
 }
 
 // Pip's trust, top right: a small heart, a brass bar, and the number.
@@ -300,10 +327,18 @@ function drawHud(ctx, world) {
   const night = NIGHTS[world.night - 1];
   ctx.fillText(`GREY GULL LIGHTHOUSE · NIGHT ${night.n} OF 4 · ${LOCATIONS[world.location].label}`, 24, 58);
   drawTrust(ctx, world);
+  // The objective line floats at the bottom right on the scene itself
+  // (v4.5: the strip it used to ride on is gone) — cream words on a
+  // soft neutral shadow.
+  ctx.save();
+  ctx.shadowColor = FLOAT_SHADOW;
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 1;
   ctx.textAlign = 'right';
-  ctx.fillStyle = world.lit ? PALETTE.amber : PALETTE.cream;
+  ctx.fillStyle = BANNER_CREAM;
   ctx.font = '15px Georgia, serif';
   ctx.fillText(objectiveText(world), VIEW_WIDTH - 24, VIEW_HEIGHT - 26);
+  ctx.restore();
 }
 
 function drawHotspotRings(ctx, world, timeMs) {
@@ -729,8 +764,8 @@ export function renderFrame(ctx, world, timeMs) {
   if (world.screen !== 'ending' && !world.choiceOpen) drawDialog(ctx, world);
   drawTravelBar(ctx, world);
   drawInventory(ctx, world);
-  // HUD last: the objective line lives inside the inventory strip, so it
-  // must be painted after the strip, never under it.
+  // HUD last: the objective line floats at the bottom right, so it is
+  // painted after the pills and slots, never under them.
   drawHud(ctx, world);
   drawNightBanner(ctx, world, timeMs);
   if (world.choiceOpen) drawChoice(ctx, world);

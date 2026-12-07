@@ -96,7 +96,7 @@ async function travel(loc) {
 async function selectItem(id) {
   const idx = await ev(`window.__game.inventory.findIndex(it=>it.id==='${id}')`);
   if (idx < 0) throw new Error('item not in inventory: ' + id);
-  await click(24 + idx * 150 + 68, 768);
+  await click(24 + idx * 182 + 84, 768);
   await sleep(150);
 }
 async function use(hotspot, x, y, item) {

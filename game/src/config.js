@@ -142,11 +142,14 @@ export const NIGHT_BANNER_MS = 2600;
 
 // --- UI geometry shared by render.js (drawing) and input.js (hit tests) ---
 
-// The inventory strip along the bottom, and its slots.
+// The inventory slots along the bottom (v4.5: they float on the scene,
+// no strip under them). Wide enough since v4.5 that the longest item
+// name ("BRANDY FLASK", "THE LAST WICK" — 99px at 13px Georgia) fits
+// inside its card instead of spilling past the cream.
 export const STRIP_Y = VIEW_HEIGHT - 64;
 export const SLOT_X0 = 24;
-export const SLOT_STEP = 150;
-export const SLOT_W = 136;
+export const SLOT_STEP = 182;
+export const SLOT_W = 168;
 export const SLOT_H = 48;
 export const SLOT_Y = STRIP_Y + 8;
 export const MAX_SLOTS = 4;
