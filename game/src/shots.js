@@ -12,7 +12,7 @@ import { useHotspot, chooseEnding } from './story.js';
 const SHOT_NOW = 1000;
 
 // Walk Wren to a hotspot at once (shots do not wait for the walk) and use
-// it. The book closes behind her again — a player would tap it shut —
+// it. The book closes behind him again — a player would tap it shut —
 // unless the staging asks to leave it open.
 function playClick(world, hotspotId, itemId, leaveBookOpen = false) {
   const h = activeHotspots(world)[hotspotId];
@@ -82,11 +82,11 @@ function stageStorm(world) {
   travel(world, 'cottage');
   playClick(world, 'cupboard', null);
   travel(world, 'lamp');
-  playClick(world, 'lens', null); // she looks at the filmed lens
+  playClick(world, 'lens', null); // he looks at the filmed lens
 }
 
 function stageLogbook(world) {
-  // The book at the start of Night 4: three nights of log behind her, the
+  // The book at the start of Night 4: three nights of log behind him, the
   // letter just read, and Pip's memories on the right-hand page.
   world.screen = 'play';
   playNight1(world);

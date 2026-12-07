@@ -33,7 +33,7 @@ export const LINES = {
   lensCleanAlready: 'The lens is clean. The beam stands straight.',
   cupboardCloth: 'In the cupboard: lamp oil, rags — and a clean linen cloth. Wren takes the cloth.',
   cupboardPlain: 'Oil, rags, a coil of good rope. Nothing the night asks for.',
-  pantryFish: 'Salt fish, hardtack, one dried fish with Wren’s name on it — Pip’s favourite. She takes the fish.',
+  pantryFish: 'Salt fish, hardtack, one dried fish with Wren’s name on it — Pip’s favourite. He takes the fish.',
   pantryPlain: 'Salt fish and hardtack. The keeper’s wealth.',
   pipStorm: "Pip huddles on the rail, feathers up against the storm. 'Hungry,' he croaks, miserable.",
   pipFedLine: "Pip tears into the fish like a king at a feast. He sidles closer along the rail. He remembers who fed him.",
@@ -48,7 +48,7 @@ export const LINES = {
   tamFlaskedLine: "Tam drinks, coughs, and colour crawls back into his face. 'Tam,' he says. 'Of the brig Osprey. My crew — still out there. Fire the flare, keeper. The red one. From the gallery.'",
   tamAfter: "Tam watches the sea, wrapped in Wren's spare coat. 'You keep a kind light,' he says.",
   flareTake: 'Wren lifts the red flare from its locker. Heavy. One shot, no more.',
-  flareLockerEmpty: 'The flare locker stands empty. Its one flare is spent — or in her hand.',
+  flareLockerEmpty: 'The flare locker stands empty. Its one flare is spent — or in his hand.',
   flareFire: 'The flare climbs red over the water. Far out, an answering light swings toward the rocks. The crew of the Osprey will live.',
   railLine: 'Open sea below, and the rocks like teeth. This is where a flare is fired from.',
   railNoFlare: 'Nothing to fire. The flare locker holds the red flare — if the night needs it.',
@@ -57,8 +57,8 @@ export const LINES = {
   letterLine: "Tucked in the logbook, a letter: 'Grey Gull is to be automated. No keeper after tonight. Keep the light — or let it go — as you see fit.'",
   cupboardWick: 'In the cupboard, wrapped in oilcloth: the last wick. The very last one Grey Gull will ever hold. Wren takes it.',
   lastWickSetLine: 'The last wick is set. Flint to light it — or close the lamp room door and let the dark have the coast.',
-  choicePrompt: 'The flint is in her hand. What does the last night ask of its keeper?',
-  pipLastNight: "Pip is very quiet. 'Last,' he croaks. Whatever she chooses, he will remember it.",
+  choicePrompt: 'The flint is in his hand. What does the last night ask of its keeper?',
+  pipLastNight: "Pip is very quiet. 'Last,' he croaks. Whatever he chooses, he will remember it.",
   stormGlassCalm: 'The storm glass stands steady and high. Fair weather coming, for whoever sails under it.',
   stormGlassGeneric: 'The storm glass holds its level. The sea is deciding.',
 };
@@ -102,7 +102,7 @@ export function advanceNight(world, nowMs = 0) {
   }
 }
 
-// Is ending `index` open to Wren, given the nights behind her?
+// Is ending `index` open to Wren, given the nights behind him?
 export function endingAvailable(world, index) {
   const e = ENDINGS[index];
   if (!e) return false;
@@ -114,8 +114,8 @@ export function endingAvailable(world, index) {
 export function endingLockedReason(world, index) {
   const e = ENDINGS[index];
   if (!e || e.id !== 'remembers') return '';
-  if (!world.flareFired) return 'No flare was fired — no one out there knows her name.';
-  return 'Pip’s trust is not yet hers to spend.';
+  if (!world.flareFired) return 'No flare was fired — no one out there knows his name.';
+  return 'Pip’s trust is not yet his to spend.';
 }
 
 // Resolve the Night 4 choice. Returns the sound to play.
@@ -149,7 +149,7 @@ export function chooseEnding(world, index) {
 }
 
 // Resolve one use of a hotspot, after Wren has walked to it. `item` is the
-// inventory item she holds up, or null. Returns the sound to play.
+// inventory item he holds up, or null. Returns the sound to play.
 export function useHotspot(world, hotspotId, item, nowMs = 0) {
   if (hotspotId === 'lens') return useLens(world, item, nowMs);
   if (hotspotId === 'logbook') return useLogbook(world);
@@ -168,7 +168,7 @@ function useLens(world, item, nowMs) {
   // Night 4: the last wick and the choice.
   if (world.night === 4) {
     if (world.endingId) {
-      say(world, 'WREN', 'It is decided. The night will keep what she chose.');
+      say(world, 'WREN', 'It is decided. The night will keep what he chose.');
       return 'click';
     }
     if (!world.lastWickSet) {
@@ -183,7 +183,7 @@ function useLens(world, item, nowMs) {
         say(world, 'WREN', 'The lamp is dark and cold. One wick remains — in the cottage cupboard.');
         return 'click';
       }
-      say(world, 'WREN', 'The last wick waits in her hand. Set it in the lens.');
+      say(world, 'WREN', 'The last wick waits in his hand. Set it in the lens.');
       return 'click';
     }
     if (item && item.id === 'flint') {
@@ -359,7 +359,7 @@ function useCupboard(world) {
     }
   }
   if (world.night === 4 && !world.letterRead) {
-    say(world, 'WREN', 'Oil, rags, one wick wrapped in oilcloth. Nothing to take — until she knows what the night asks.');
+    say(world, 'WREN', 'Oil, rags, one wick wrapped in oilcloth. Nothing to take — until he knows what the night asks.');
     return 'click';
   }
   say(world, 'WREN', LINES.cupboardPlain);
@@ -391,7 +391,7 @@ function useFlarebox(world) {
     }
   }
   if (world.flareTaken) {
-    say(world, 'WREN', 'The red flare is in her hand. The rail is where it is fired from.');
+    say(world, 'WREN', 'The red flare is in his hand. The rail is where it is fired from.');
     return 'click';
   }
   say(world, 'WREN', 'One red flare, oiled and ready, waiting for a night that needs it.');

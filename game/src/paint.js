@@ -1,7 +1,7 @@
 // LAST LIGHT — the painted scenes of Grey Gull. Every place is ONE whole
 // painting: the lens, the desk, the gull, the wreck and Wren herself are
 // painted into the same canvas of light, never cut out and pasted on.
-// Wren's standings are paintings too — one per place she can stand — and
+// Wren's standings are paintings too — one per place he can stand — and
 // walking is a slow dissolve between two standings across the bare scene,
 // the way a stage picture changes its light. Over the paintings lie only
 // weather and light: rain, the lit lens's glow, the flare's red answer,
@@ -15,7 +15,7 @@ import { scatter } from './random.js';
 const RAIN = scatter(99, 70);
 const GRAIN = scatter(31, 240);
 
-// Where Wren can stand in each scene, and the painting that stands her
+// Where Wren can stand in each scene, and the painting that stands him
 // there. The bare scene (no keeper) is the ground the dissolve crosses.
 const STANDINGS = {
   'lamp-pip': [300, 830],
@@ -57,7 +57,7 @@ function drawStanding(ctx, key, anchor, alpha) {
   ctx.restore();
 }
 
-// The place itself, with Wren standing (or dissolving) where she is.
+// The place itself, with Wren standing (or dissolving) where he is.
 function drawPlace(ctx, world) {
   const key = sceneKeyFor(world);
   const anchors = STANDINGS[key];
@@ -78,7 +78,7 @@ function drawPlace(ctx, world) {
       if (t <= 0.001) { drawStanding(ctx, key, a, 1); return; }
       if (t >= 0.999) { drawStanding(ctx, key, b, 1); return; }
       // Mid-crossing: the bare scene, and the keeper leaving one standing
-      // as she arrives at the next — a dissolve, never a cut-out.
+      // as he arrives at the next — a dissolve, never a cut-out.
       drawPainting(ctx, key);
       drawStanding(ctx, key, a, 1 - t);
       drawStanding(ctx, key, b, t);

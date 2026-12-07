@@ -413,7 +413,7 @@ function drawChoice(ctx, world) {
   ctx.fillText('THE LAST NIGHT', VIEW_WIDTH / 2, py + 44);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = '17px Georgia, serif';
-  ctx.fillText('The flint is in her hand. Choose the fate of the light.', VIEW_WIDTH / 2, py + 74);
+  ctx.fillText('The flint is in his hand. Choose the fate of the light.', VIEW_WIDTH / 2, py + 74);
   ENDINGS.forEach((e, i) => {
     const y = CHOICE_Y0 + i * CHOICE_STEP;
     const open = endingAvailable(world, i);

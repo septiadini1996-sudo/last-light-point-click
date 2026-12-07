@@ -1,6 +1,6 @@
 // LAST LIGHT — the boot, the loop and the screens. One click means walk and
 // then use, together: Wren crosses the room to the hotspot and the answer
-// happens when she arrives, never before. Travel between the four places
+// happens when he arrives, never before. Travel between the four places
 // is one click on the bar; the book opens and closes with one click; the
 // last night's choice is three buttons and no take-backs.
 
@@ -38,7 +38,7 @@ function announce(text) {
   if (statusLine) statusLine.textContent = text;
 }
 
-// Send Wren walking to a hotspot; the use waits until she arrives.
+// Send Wren walking to a hotspot; the use waits until he arrives.
 function walkToUse(hotspotId) {
   const h = activeHotspots(world)[hotspotId];
   if (!h) return;

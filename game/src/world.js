@@ -22,7 +22,7 @@ export function freshWorld() {
     location: 'lamp',
     // Pip's trust in Wren, 0..100. Choices move it; Night 4 reads it.
     trust: TRUST_START,
-    // Wren's walk: current x, target x, and the hotspot use waiting for her.
+    // Wren's walk: current x, target x, and the hotspot use waiting for him.
     wrenX: WREN_START_X,
     walkTargetX: null,
     pendingUse: null,
@@ -74,7 +74,7 @@ export function freshWorld() {
   };
 }
 
-// Give Wren an item (a pickup). Returns false if her hands are full.
+// Give Wren an item (a pickup). Returns false if his hands are full.
 export function giveItem(world, id, label) {
   if (world.inventory.some((it) => it.id === id)) return true;
   if (world.inventory.length >= 4) return false;

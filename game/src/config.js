@@ -45,7 +45,7 @@ export const NIGHTS = [
   { n: 4, title: 'THE LAST NIGHT' },
 ];
 
-// The four locations Wren can walk between, and where she arrives in each.
+// The four locations Wren can walk between, and where he arrives in each.
 export const LOCATIONS = {
   lamp: { id: 'lamp', label: 'LAMP ROOM', enterX: 260 },
   gallery: { id: 'gallery', label: 'OUTER GALLERY', enterX: 590 },
