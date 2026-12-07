@@ -25,18 +25,32 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// The bottom colours (v4.3 → v4.4 → v4.5): the owner's word across
-// three rounds is that NO solid band may cross the painting — not the
-// title band (gone in v4.4), not the travel bar or the inventory strip
-// (gone in v4.5). What remains floats on the scene itself: the one lit
-// travel pill keeps europa-nova's deep teal #265b51 with page-cream
-// #f6f0e2 text, unlit pills are neutral dark glass, and every floating
-// word is cream held readable by a soft neutral shadow.
-const BANNER_DEEP = 'rgba(38,91,81,0.95)';
+// The bottom colours (v4.3 → v4.4 → v4.5 → v4.6): the owner's word
+// across four rounds is that NO solid band may cross the painting —
+// not the title band (gone in v4.4), not the travel bar or the
+// inventory strip (gone in v4.5). What remains floats on the scene
+// itself, and in v4.6 the last two coloured fills go as well, on the
+// owner's word from his storm screenshot: the inventory slots lose
+// their cream — they are neutral dark-glass boxes now, the item's
+// name in cream on the glass — and the lit travel pill is NOT teal:
+// it burns lamplight amber, the colour of the lamp Wren stands
+// beside, with dark-brown ink on the glow. Unlit pills stay neutral
+// dark glass, and every floating word is cream held readable by a
+// soft neutral shadow.
 const BANNER_TAB_OFF = 'rgba(12,20,22,0.55)';
 const BANNER_CREAM = '#f6f0e2';
-const BANNER_TEAL = '#317565';
 const FLOAT_SHADOW = 'rgba(0,0,0,0.6)';
+// v4.6: the inventory slot — dark glass, a thin pale rim, no cream fill.
+const SLOT_GLASS = 'rgba(12,20,22,0.55)';
+const SLOT_GLASS_SEL = 'rgba(26,40,42,0.68)';
+const SLOT_RIM = 'rgba(246,240,226,0.35)';
+// v4.6: the lit travel pill — lamplight, lit top to shaded base, a
+// bronze rim, and the almanac's dark-brown ink on top of the light.
+const LAMP_TOP = '#e8b34b';
+const LAMP_BASE = '#d9a441';
+const LAMP_EDGE = '#8a6a2a';
+const LAMP_INK = '#302719';
+const LAMP_GLOW = 'rgba(232,179,75,0.55)';
 
 // A page of the keeper's almanac: full cream paper bound in teal, dark
 // brown ink on top — the winners' UI material, a printed page laid over
@@ -203,29 +217,37 @@ function drawItemIcon(ctx, itemId, x, y) {
 
 function drawInventory(ctx, world) {
   // v4.5: no strip under the slots — the painting runs to the bottom
-  // edge of the frame and the cream slot cards float on it.
+  // edge of the frame and the slot boxes float on it. v4.6: the boxes
+  // lose their cream fill on the owner's word — dark glass with a thin
+  // pale rim, the keeper's things showing through the glass, and each
+  // item's name in cream on the glass. A box, but no cream in it.
   world.inventory.forEach((item, i) => {
     const x = SLOT_X0 + i * SLOT_STEP;
     const y = SLOT_Y;
     const selected = world.selectedSlot === i && item.id !== 'empty';
-    ctx.fillStyle = selected ? 'rgba(255,238,196,0.98)' : 'rgba(246,238,218,0.92)';
-    ctx.strokeStyle = selected ? PALETTE.teal : 'rgba(49,117,101,0.8)';
-    ctx.lineWidth = selected ? 2.5 : 1.5;
+    ctx.fillStyle = selected ? SLOT_GLASS_SEL : SLOT_GLASS;
+    ctx.strokeStyle = selected ? BANNER_CREAM : SLOT_RIM;
+    ctx.lineWidth = selected ? 2 : 1.2;
     roundRect(ctx, x, y, SLOT_W, SLOT_H, 8);
     ctx.fill();
     ctx.stroke();
     if (item.id === 'empty') {
-      ctx.strokeStyle = 'rgba(67,51,26,0.3)';
+      ctx.strokeStyle = 'rgba(246,240,226,0.3)';
       ctx.setLineDash([4, 4]);
       roundRect(ctx, x + 10, y + 10, 28, 28, 6);
       ctx.stroke();
       ctx.setLineDash([]);
     } else {
       drawItemIcon(ctx, item.id, x + 10, y + 10);
-      ctx.fillStyle = PALETTE.ink;
+      ctx.save();
+      ctx.shadowColor = FLOAT_SHADOW;
+      ctx.shadowBlur = 3;
+      ctx.shadowOffsetY = 1;
+      ctx.fillStyle = BANNER_CREAM;
       ctx.font = '13px Georgia, serif';
       ctx.textAlign = 'left';
       ctx.fillText(item.label, x + 58, y + 29);
+      ctx.restore();
     }
   });
   // The word INVENTORY floats on the scene in cream on a neutral
@@ -258,19 +280,38 @@ function drawInventory(ctx, world) {
 // The travel pills: four chips, one per location; the lit one is where
 // Wren stands. This is the map — click a chip to walk the story there.
 // v4.5: the bar behind them is gone; each pill floats on the painting
-// on its own — deep teal for the place Wren stands in, neutral dark
-// glass for the rest.
+// on its own. v4.6: the lit pill is NOT teal, on the owner's word — it
+// burns lamplight amber with dark-brown ink, the one lit window in a
+// row of dark glass; the rest stay neutral dark glass with cream text.
 function drawTravelBar(ctx, world) {
   LOCATION_ORDER.forEach((id, i) => {
     const x = TRAVEL_X0 + i * TRAVEL_STEP;
     const here = world.location === id;
-    ctx.fillStyle = here ? BANNER_DEEP : BANNER_TAB_OFF;
-    ctx.strokeStyle = here ? BANNER_TEAL : 'rgba(246,240,226,0.35)';
-    ctx.lineWidth = here ? 2 : 1.2;
-    roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = here ? BANNER_CREAM : 'rgba(246,240,226,0.85)';
+    if (here) {
+      const g = ctx.createLinearGradient(0, TRAVEL_Y, 0, TRAVEL_Y + TRAVEL_H);
+      g.addColorStop(0, LAMP_TOP);
+      g.addColorStop(1, LAMP_BASE);
+      ctx.save();
+      ctx.shadowColor = LAMP_GLOW;
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = g;
+      roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = LAMP_EDGE;
+      ctx.lineWidth = 2;
+      roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
+      ctx.stroke();
+      ctx.fillStyle = LAMP_INK;
+    } else {
+      ctx.fillStyle = BANNER_TAB_OFF;
+      ctx.strokeStyle = SLOT_RIM;
+      ctx.lineWidth = 1.2;
+      roundRect(ctx, x, TRAVEL_Y, TRAVEL_W, TRAVEL_H, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(246,240,226,0.85)';
+    }
     ctx.font = 'bold 12px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(LOCATIONS[id].label, x + TRAVEL_W / 2, TRAVEL_Y + 19);
