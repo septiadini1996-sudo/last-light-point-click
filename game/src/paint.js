@@ -36,7 +36,7 @@ export function sceneKeyFor(world) {
   return world.night >= 3 ? 'shore-n3' : 'shore';
 }
 
-// One painting, full frame. If it has not arrived, the deep indigo stands
+// One painting, full frame. If it has not arrived, the deep teal stands
 // in — the palette's own night, never a hole.
 export function drawPainting(ctx, key) {
   const img = IMAGES[key];
@@ -102,16 +102,16 @@ function drawLensGlow(ctx, world, timeMs) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const halo = ctx.createRadialGradient(x, y, 20, x, y, 340 * breathe * spread);
-  halo.addColorStop(0, `rgba(255,214,120,${0.5 * strength})`);
-  halo.addColorStop(0.35, `rgba(242,181,68,${0.22 * strength})`);
-  halo.addColorStop(1, 'rgba(242,181,68,0)');
+  halo.addColorStop(0, `rgba(255,238,196,${0.5 * strength})`);
+  halo.addColorStop(0.35, `rgba(246,207,120,${0.22 * strength})`);
+  halo.addColorStop(1, 'rgba(246,207,120,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
   ctx.arc(x, y, 340 * breathe * spread, 0, Math.PI * 2);
   ctx.fill();
   const core = ctx.createRadialGradient(x, y, 4, x, y, 120);
-  core.addColorStop(0, `rgba(255,240,190,${0.55 * strength})`);
-  core.addColorStop(1, 'rgba(255,240,190,0)');
+  core.addColorStop(0, `rgba(255,244,205,${0.55 * strength})`);
+  core.addColorStop(1, 'rgba(255,244,205,0)');
   ctx.fillStyle = core;
   ctx.beginPath();
   ctx.arc(x, y, 120, 0, Math.PI * 2);
@@ -127,8 +127,8 @@ function drawCleanSheen(ctx, world) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const sheen = ctx.createRadialGradient(x - 30, y - 40, 8, x, y, 190);
-  sheen.addColorStop(0, 'rgba(230,240,255,0.28)');
-  sheen.addColorStop(1, 'rgba(230,240,255,0)');
+  sheen.addColorStop(0, 'rgba(205,240,234,0.28)');
+  sheen.addColorStop(1, 'rgba(205,240,234,0)');
   ctx.fillStyle = sheen;
   ctx.beginPath();
   ctx.arc(x, y, 190, 0, Math.PI * 2);
@@ -160,7 +160,7 @@ function drawRain(ctx, world, timeMs) {
   const storm = world.night === 2 && world.screen === 'play';
   if (!world.rainOn && !storm) return;
   ctx.save();
-  ctx.strokeStyle = 'rgba(223,232,242,0.15)';
+  ctx.strokeStyle = 'rgba(198,233,226,0.15)';
   ctx.lineWidth = 1.3;
   ctx.beginPath();
   for (const p of RAIN) {
@@ -171,8 +171,8 @@ function drawRain(ctx, world, timeMs) {
   }
   ctx.stroke();
   const mist = ctx.createLinearGradient(0, 0, 0, VIEW_HEIGHT);
-  mist.addColorStop(0, 'rgba(160,180,210,0.05)');
-  mist.addColorStop(1, 'rgba(160,180,210,0)');
+  mist.addColorStop(0, 'rgba(130,185,176,0.05)');
+  mist.addColorStop(1, 'rgba(130,185,176,0)');
   ctx.fillStyle = mist;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   ctx.restore();
@@ -182,8 +182,8 @@ function drawRain(ctx, world, timeMs) {
 // painter's grain, and the vignette that closes every frame the same way.
 function drawGrade(ctx) {
   const warm = ctx.createRadialGradient(230, 110, 40, 230, 110, 720);
-  warm.addColorStop(0, 'rgba(242,181,68,0.055)');
-  warm.addColorStop(1, 'rgba(242,181,68,0)');
+  warm.addColorStop(0, 'rgba(255,232,180,0.06)');
+  warm.addColorStop(1, 'rgba(255,232,180,0)');
   ctx.fillStyle = warm;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   for (const p of GRAIN) {
@@ -191,8 +191,8 @@ function drawGrade(ctx) {
     ctx.fillRect(p.x * VIEW_WIDTH, p.y * VIEW_HEIGHT, 1.6, 1.6);
   }
   const vig = ctx.createRadialGradient(640, 390, 470, 640, 390, 920);
-  vig.addColorStop(0, 'rgba(5,7,14,0)');
-  vig.addColorStop(1, 'rgba(5,7,14,0.4)');
+  vig.addColorStop(0, 'rgba(3,13,12,0)');
+  vig.addColorStop(1, 'rgba(3,13,12,0.4)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 }

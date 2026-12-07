@@ -4,20 +4,24 @@
 export const VIEW_WIDTH = 1280;
 export const VIEW_HEIGHT = 800;
 
-// STORMGLASS palette (locked by the concept).
+// TEAL & CREAM palette (v3.1): deep teal night, cream-gold light,
+// cream paper bound in teal — the almanac language of the winners.
 export const PALETTE = {
-  indigoDeep: '#141b2e',
-  indigo: '#1c2942',
-  steel: '#2a3a55',
-  steelLight: '#3d5170',
-  amber: '#f2b544',
-  brass: '#c9973f',
+  indigoDeep: '#0a201e',
+  indigo: '#0f2f2c',
+  steel: '#1d4a44',
+  steelLight: '#2f6a61',
+  amber: '#ffeec4',
+  brass: '#d9a94f',
   brassDark: '#8a6a2a',
-  cream: '#f5e6c8',
-  stormWhite: '#dfe8f2',
+  cream: '#f6eeda',
+  stormWhite: '#d8efea',
   floor: '#241a12',
   floorLight: '#33261a',
-  dialog: '#10182b',
+  dialog: '#0a201e',
+  teal: '#0f766e',
+  tealBright: '#2aa198',
+  ink: '#43331a',
 };
 
 // Where the lamp room sits (v1 geometry, unchanged).
